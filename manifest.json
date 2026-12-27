@@ -1,0 +1,38 @@
+{
+  "name": "အသုံးစရိတ် App (RM)",
+  "short_name": "အသုံးစရိတ်",
+  "description": "မလေးရှားနေ မြန်မာလူမျိုးများအတွက် RM ငွေကြေးဖြင့် လစဉ်ဝင်ငွေ၊ အသုံးစရိတ်၊ ဈေးဝယ်အခေါက်ရေနှင့် မိဘပို့ငွေ စီမံခန့်ခွဲနိုင်သော Offline App",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "lang": "my",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
