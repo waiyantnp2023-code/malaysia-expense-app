@@ -161,6 +161,21 @@
       align-items: center;
       gap: 6px;
     }
+    @media (max-width: 560px) {
+      .header-actions {
+        width: 100%;
+        flex-wrap: nowrap;
+      }
+      .header-actions .btn:not(.btn-icon) {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 10px;
+        white-space: nowrap;
+      }
+      .btn-icon {
+        flex-shrink: 0;
+      }
+    }
 
     .btn {
       display: inline-flex;
@@ -231,16 +246,29 @@
       overflow-x: auto;
       white-space: nowrap;
       scrollbar-width: none;
+      width: 100%;
+    }
+    @media (min-width: 680px) {
+      .tabs { width: auto; }
     }
     .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
-      padding: 8px 11px;
-      font-size: 13px;
+      padding: 8px 8px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--muted);
       border-bottom: 2px solid transparent;
       border-radius: 8px 8px 0 0;
       transition: color 0.15s ease, border-color 0.15s ease;
+      flex: 1;
+      text-align: center;
+    }
+    @media (min-width: 680px) {
+      .tab-btn {
+        flex: 0 0 auto;
+        padding: 8px 12px;
+        font-size: 13px;
+      }
     }
     .tab-btn.active {
       color: var(--fg);
@@ -361,31 +389,50 @@
 
     .mini-grid-3 {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: 1fr;
+      gap: 6px;
     }
     .stat-box {
       background: var(--card-elevated);
       border: 1px solid var(--border-soft);
       border-radius: 12px;
-      padding: 9px 10px;
+      padding: 9px 12px;
       min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
     .stat-label {
       margin: 0;
       font-size: 12px;
       color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .stat-val {
-      margin: 2px 0 0;
-      font-size: 13px;
+      margin: 0;
+      font-size: 14px;
       font-weight: 700;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      flex-shrink: 0;
+    }
+    @media (min-width: 520px) {
+      .mini-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .stat-box {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 2px;
+        padding: 9px 10px;
+      }
+      .stat-label, .stat-val {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
     }
 
     .progress-track {
@@ -806,9 +853,9 @@
     <!-- Nav & Month Selector -->
     <nav class="nav-bar" aria-label="အပိုင်းရွေးရန်">
       <div class="tabs" role="tablist">
-        <button type="button" data-tab="overview" class="tab-btn active">ခြုံငုံကြည့်ရန်</button>
+        <button type="button" data-tab="overview" class="tab-btn active">ခြုံငုံ</button>
         <button type="button" data-tab="grocery" class="tab-btn">ဈေးဝယ် (<span id="tab-grocery-count">0</span>)</button>
-        <button type="button" data-tab="charts" class="tab-btn">လစဉ် Chart</button>
+        <button type="button" data-tab="charts" class="tab-btn">Chart</button>
         <button type="button" data-tab="records" class="tab-btn">မှတ်တမ်း (<span id="tab-record-count">0</span>)</button>
       </div>
       <div class="month-nav">
@@ -1604,7 +1651,7 @@
         const dayTotal = totalAmount(dayItems);
 
         document.getElementById('tab-record-count').textContent = monthItems.length;
-        document.getElementById('tab-grocery-count').textContent = `${groceryTrips.length} ခေါက်`;
+        document.getElementById('tab-grocery-count').textContent = groceryTrips.length;
 
         document.getElementById('hero-month-caption').textContent = isCur
           ? `ဒီလ စုစုပေါင်း (${daysInMonth} ရက်)`
