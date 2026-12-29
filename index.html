@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" id="meta-theme-color" />
-  <meta name="description" content="မလေးရှားနေ မြန်မာလူမျိုးများအတွက် RM ငွေကြေးဖြင့် လစဉ်ဝင်ငွေ၊ အသုံးစရိတ်၊ ဈေးဝယ်အခေါက်ရေနှင့် မိဘပို့ငွေ စီမံခန့်ခွဲနိုင်သော Offline PWA App" />
+  <meta name="theme-color" content="#0b1120" id="meta-theme-color" />
+  <meta name="description" content="မလေးရှားနေ မြန်မာလူမျိုးများအတွက် RM ငွေကြေးဖြင့် လစဉ်ဝင်ငွေ၊ အသုံးစရိတ်၊ ဈေးဝယ်အခေါက်ရေ၊ မိဘပို့ငွေ (RM⇄Ks) စီမံခန့်ခွဲနိုင်သော Offline App" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="အသုံးစရိတ်" />
@@ -14,63 +14,78 @@
   <title>အသုံးစရိတ် App (RM)</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --card-elevated: #172033;
-      --border: #263248;
-      --border-soft: #1e293b;
-      --fg: #f1f5f9;
+      --bg: #070d19;
+      --bg-glow: radial-gradient(circle at 18% 0%, rgba(59, 130, 246, 0.16), transparent 45%),
+                 radial-gradient(circle at 92% 6%, rgba(16, 185, 129, 0.12), transparent 42%);
+      --card: #0f172a;
+      --card-elevated: #172238;
+      --card-glass: rgba(15, 23, 42, 0.88);
+      --border: #26344e;
+      --border-soft: #1b2840;
+      --fg: #f8fafc;
       --muted: #94a3b8;
       --primary: #3b82f6;
+      --primary-grad: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
       --primary-fg: #ffffff;
       --link: #60a5fa;
       --success: #10b981;
       --warning: #f59e0b;
       --error: #ef4444;
+      --hero-bg: linear-gradient(145deg, #13213d 0%, #0f172a 60%, #10242c 100%);
       --food: #f59e0b;
       --food-soft: rgba(245, 158, 11, 0.14);
-      --food-border: rgba(245, 158, 11, 0.36);
+      --food-border: rgba(245, 158, 11, 0.34);
       --transport: #10b981;
       --transport-soft: rgba(16, 185, 129, 0.14);
-      --transport-border: rgba(16, 185, 129, 0.36);
+      --transport-border: rgba(16, 185, 129, 0.34);
       --rent: #ec4899;
       --rent-soft: rgba(236, 72, 153, 0.14);
-      --rent-border: rgba(236, 72, 153, 0.36);
+      --rent-border: rgba(236, 72, 153, 0.34);
       --other: #0ea5e9;
       --other-soft: rgba(14, 165, 233, 0.14);
-      --other-border: rgba(14, 165, 233, 0.36);
+      --other-border: rgba(14, 165, 233, 0.34);
       --track: rgba(148, 163, 184, 0.16);
-      --backdrop: rgba(0, 0, 0, 0.64);
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+      --backdrop: rgba(2, 6, 23, 0.72);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.44);
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.24);
+      --radius-xl: 20px;
       --radius-lg: 16px;
       --radius-md: 12px;
-      --radius-sm: 8px;
+      --bottom-nav-h: 68px;
     }
 
     html[data-theme="light"] {
-      --bg: #f1f5f9;
+      --bg: #eef2f7;
+      --bg-glow: radial-gradient(circle at 12% 0%, rgba(59, 130, 246, 0.11), transparent 46%),
+                 radial-gradient(circle at 95% 4%, rgba(16, 185, 129, 0.10), transparent 40%);
       --card: #ffffff;
-      --card-elevated: #f8fafc;
+      --card-elevated: #f1f5f9;
+      --card-glass: rgba(255, 255, 255, 0.92);
       --border: #cbd5e1;
       --border-soft: #e2e8f0;
       --fg: #0f172a;
       --muted: #475569;
       --primary: #2563eb;
-      --primary-fg: #ffffff;
+      --primary-grad: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       --link: #1d4ed8;
       --success: #059669;
       --warning: #b45309;
       --error: #dc2626;
+      --hero-bg: linear-gradient(145deg, #ffffff 0%, #f8fafc 58%, #ecfdf5 100%);
       --track: rgba(15, 23, 42, 0.08);
-      --backdrop: rgba(15, 23, 42, 0.45);
-      --shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      --backdrop: rgba(15, 23, 42, 0.46);
+      --shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      min-height: 100%;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
       color: var(--fg);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Pyidaungsu", "Myanmar Text", "Noto Sans Myanmar", Roboto, Helvetica, Arial, sans-serif;
       font-size: 14px;
@@ -79,19 +94,8 @@
       overflow-x: hidden;
     }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-    }
-
-    button {
-      background: none;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
     .tabular { font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
@@ -99,82 +103,69 @@
     .min-w-0 { min-width: 0; }
 
     .container {
-      max-width: 880px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) calc(var(--bottom-nav-h) + max(26px, env(safe-area-inset-bottom))) max(12px, env(safe-area-inset-left));
       display: flex;
       flex-direction: column;
       gap: 14px;
+    }
+    @media (min-width: 680px) {
+      .container {
+        padding-bottom: max(32px, env(safe-area-inset-bottom));
+        padding-left: 20px;
+        padding-right: 20px;
+      }
     }
 
     /* Header */
     .header {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
       width: 40px;
       height: 40px;
-      border-radius: 12px;
-      background: rgba(59, 130, 246, 0.14);
-      color: var(--primary);
+      border-radius: 13px;
+      background: var(--primary-grad);
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.34);
     }
     .brand h1 {
       margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.3;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
       display: flex;
       align-items: center;
       gap: 6px;
     }
     .rm-badge {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 1px 6px;
       border-radius: 6px;
-      background: rgba(16, 185, 129, 0.14);
+      background: rgba(16, 185, 129, 0.16);
       color: var(--success);
     }
-    .brand p {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .brand p { margin: 0; font-size: 12px; color: var(--muted); }
 
     .header-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
-    @media (max-width: 560px) {
-      .header-actions {
-        width: 100%;
-        flex-wrap: nowrap;
-      }
-      .header-actions .btn:not(.btn-icon) {
-        flex: 1;
-        min-width: 0;
-        padding: 8px 10px;
-        white-space: nowrap;
-      }
-      .btn-icon {
-        flex-shrink: 0;
-      }
+    .desktop-only { display: none !important; }
+    @media (min-width: 680px) {
+      .desktop-only { display: inline-flex !important; }
     }
 
     .btn {
@@ -182,156 +173,246 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 11px;
-      border-radius: 10px;
+      padding: 8px 12px;
+      border-radius: 11px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--fg);
-      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
-    .btn:hover { opacity: 0.9; }
-    .btn:active { transform: scale(0.97); }
+    .btn:hover { opacity: 0.92; }
+    .btn:active { transform: scale(0.96); }
     .btn-primary {
-      background: var(--primary);
+      background: var(--primary-grad);
       color: var(--primary-fg);
       border-color: transparent;
-      padding: 8px 14px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
     }
-    .btn-amber {
-      background: #f59e0b;
-      color: #111827;
-      border-color: transparent;
-      padding: 8px 13px;
-    }
-    .btn-amber-soft {
-      background: var(--food-soft);
-      color: var(--food);
-      border-color: var(--food-border);
-      padding: 6px 10px;
-    }
-    .btn-danger {
-      background: var(--error);
-      color: #ffffff;
-      border-color: transparent;
-    }
-    .btn-icon {
-      width: 34px;
-      height: 34px;
-      padding: 0;
-    }
-    .btn-link {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--link);
-      padding: 2px 4px;
-    }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #111827; border-color: transparent; }
+    .btn-amber-soft { background: var(--food-soft); color: var(--food); border-color: var(--food-border); padding: 6px 10px; }
+    .btn-danger { background: var(--error); color: #ffffff; border-color: transparent; }
+    .btn-icon { width: 36px; height: 36px; padding: 0; border-radius: 11px; }
+    .btn-link { font-size: 12px; font-weight: 700; color: var(--link); padding: 2px 4px; }
     .btn-link:hover { text-decoration: underline; }
 
-    /* Tabs + Month bar */
-    .nav-bar {
+    /* Quick Action Strip (mobile friendly below header) */
+    .quick-strip {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 4px;
+      flex-wrap: wrap;
     }
-    .tabs {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      overflow-x: auto;
-      white-space: nowrap;
-      scrollbar-width: none;
-      width: 100%;
-    }
-    @media (min-width: 680px) {
-      .tabs { width: auto; }
-    }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab-btn {
-      padding: 8px 8px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      border-bottom: 2px solid transparent;
-      border-radius: 8px 8px 0 0;
-      transition: color 0.15s ease, border-color 0.15s ease;
-      flex: 1;
-      text-align: center;
-    }
-    @media (min-width: 680px) {
-      .tab-btn {
-        flex: 0 0 auto;
-        padding: 8px 12px;
-        font-size: 13px;
-      }
-    }
-    .tab-btn.active {
-      color: var(--fg);
-      border-bottom-color: var(--primary);
-    }
-
-    .month-nav {
-      display: flex;
+    .month-pill {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding-bottom: 2px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: var(--shadow-sm);
     }
-    .month-label {
-      font-size: 13px;
-      font-weight: 600;
-      min-width: 112px;
-      text-align: center;
-    }
+    .month-label { font-size: 12px; font-weight: 700; min-width: 96px; text-align: center; padding: 0 4px; }
     .nav-arrow {
       width: 28px;
       height: 28px;
-      border-radius: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card-elevated);
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .nav-arrow:hover { opacity: 0.85; }
+    .nav-arrow:active { transform: scale(0.92); }
+
+    /* Desktop Tabs */
+    .desktop-tabs {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+    @media (min-width: 680px) {
+      .desktop-tabs { display: flex; }
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      border-radius: 8px 8px 0 0;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn.active { color: var(--fg); border-bottom-color: var(--primary); }
+
+    /* Mobile Bottom Navigation Bar (Native App Feel!) */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: var(--card-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom));
+      padding: 4px 6px env(safe-area-inset-bottom);
+    }
+    @media (min-width: 680px) {
+      .bottom-nav { display: none; }
+    }
+    .bnav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      height: 54px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 12px;
+      transition: color 0.15s ease, transform 0.12s ease;
+    }
+    .bnav-btn:active { transform: scale(0.92); }
+    .bnav-btn.active { color: var(--primary); font-weight: 700; }
+    .bnav-fab-wrap { display: flex; align-items: center; justify-content: center; }
+    .bnav-fab {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: var(--primary-grad);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.42);
+      transform: translateY(-10px);
+      border: 3px solid var(--bg);
+      transition: transform 0.14s ease;
+    }
+    .bnav-fab:active { transform: translateY(-8px) scale(0.94); }
 
     /* Panels & Cards */
-    .panel { display: flex; flex-direction: column; gap: 14px; }
+    .panel { display: flex; flex-direction: column; gap: 14px; animation: fadeUp 0.2s ease-out; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-card {
+      background: var(--hero-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
     }
     .stack-sm { display: flex; flex-direction: column; gap: 8px; }
     .stack-md { display: flex; flex-direction: column; gap: 12px; }
     .stack-lg { display: flex; flex-direction: column; gap: 14px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .row-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .flex-center { display: flex; align-items: center; gap: 10px; }
 
-    .row-between {
+    /* Hero Ring Layout */
+    .hero-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
     }
-    .row-wrap {
+    .hero-total {
+      margin: 2px 0 0;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    @media (min-width: 540px) {
+      .hero-total { font-size: 32px; }
+    }
+    .ring-wrap {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-svg { width: 78px; height: 78px; transform: rotate(-90deg); }
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.1;
+    }
+    .ring-pct { font-size: 14px; font-weight: 800; }
+    .ring-sub { font-size: 12px; color: var(--muted); }
+
+    .hero-income-row {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border-soft);
+      width: 100%;
+      text-align: left;
+    }
+    .hero-income-row:hover { border-color: var(--primary); }
+
+    .mini-grid-3 { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .stat-box {
+      background: var(--card-elevated);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 9px 12px;
+      min-width: 0;
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .row-start {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
+    .stat-label { margin: 0; font-size: 12px; color: var(--muted); }
+    .stat-val { margin: 0; font-size: 14px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+    @media (min-width: 520px) {
+      .mini-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .stat-box { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2px; padding: 10px 12px; }
+      .stat-label, .stat-val { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
     }
-    .flex-center { display: flex; align-items: center; gap: 10px; }
+
+    /* Smart insight strip */
+    .insight-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(59, 130, 246, 0.10);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      font-size: 12px;
+      color: var(--fg);
+    }
 
     /* Alert */
     .alert {
@@ -344,128 +425,17 @@
       gap: 10px;
       animation: fadeUp 0.2s ease-out;
     }
-    .alert-error {
-      background: rgba(239, 68, 68, 0.12);
-      border-color: rgba(239, 68, 68, 0.4);
-      color: var(--error);
-    }
-    .alert-warning {
-      background: rgba(245, 158, 11, 0.12);
-      border-color: rgba(245, 158, 11, 0.4);
-      color: var(--warning);
-    }
+    .alert-error { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.42); color: var(--error); }
+    .alert-warning { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.42); color: var(--warning); }
 
-    /* Hero card */
-    .hero-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(59, 130, 246, 0.14);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .hero-total {
-      margin: 2px 0 0;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-    .income-btn {
-      text-align: left;
-      padding: 6px 8px;
-      margin: -6px -8px;
-      border-radius: 10px;
-      transition: background 0.15s ease;
-    }
-    .income-btn:hover { background: var(--card-elevated); }
-    @media (min-width: 540px) {
-      .income-btn { text-align: right; }
-      .hero-total { font-size: 30px; }
-    }
+    .progress-track { width: 100%; height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease; }
 
-    .mini-grid-3 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 6px;
-    }
-    .stat-box {
-      background: var(--card-elevated);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 9px 12px;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .stat-label {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .stat-val {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    @media (min-width: 520px) {
-      .mini-grid-3 {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .stat-box {
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-start;
-        gap: 2px;
-        padding: 9px 10px;
-      }
-      .stat-label, .stat-val {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-width: 100%;
-      }
-    }
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-md-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 700px) { .grid-md-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: var(--track);
-      border: 1px solid var(--border-soft);
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.35s ease, background 0.25s ease;
-    }
-
-    /* Grids */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .grid-md-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    @media (min-width: 700px) {
-      .grid-md-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stat-val { font-size: 15px; }
-    }
-
-    /* Period & Category cards */
     .interactive-card {
       text-align: left;
       background: var(--card);
@@ -477,70 +447,40 @@
       flex-direction: column;
       gap: 8px;
       min-width: 0;
+      box-shadow: var(--shadow-sm);
     }
-    .interactive-card:hover { transform: translateY(-1px); }
-    .interactive-card:active { transform: scale(0.98); }
+    .interactive-card:hover { transform: translateY(-2px); }
+    .interactive-card:active { transform: scale(0.97); }
     .interactive-card.active-period {
       box-shadow: 0 0 0 2px var(--accent-color, var(--primary));
       border-color: transparent;
     }
 
-    .icon-box {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .icon-box-sm {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .amount-lg {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-      line-height: 1.25;
-    }
-    .amount-md {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-    }
+    .icon-box { width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .icon-box-sm { width: 32px; height: 32px; border-radius: 9px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .amount-lg { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.25; }
+    .amount-md { margin: 0; font-size: 15px; font-weight: 800; }
     .text-muted { color: var(--muted); }
     .text-xs { font-size: 12px; }
     .text-sm { font-size: 13px; }
     .font-bold { font-weight: 700; }
     .font-semibold { font-weight: 600; }
 
-    /* List items */
+    /* Lists */
     .list-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 11px;
+      padding: 10px 12px;
       border-radius: 12px;
       background: var(--card-elevated);
       border: 1px solid var(--border-soft);
-      transition: opacity 0.14s ease;
+      transition: opacity 0.14s ease, transform 0.12s ease;
     }
     .list-item[role="button"] { cursor: pointer; }
-    .list-item[role="button"]:hover { opacity: 0.9; }
-
+    .list-item[role="button"]:active { transform: scale(0.985); }
     .trip-num {
       width: 26px;
       height: 26px;
@@ -548,94 +488,52 @@
       background: var(--food-soft);
       color: var(--food);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    /* Filter pills */
-    .pills-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
+    /* Filter Pills */
+    .pills-row { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .pills-row::-webkit-scrollbar { display: none; }
-    .filter-pill {
-      flex-shrink: 0;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--card-elevated);
-      color: var(--muted);
-    }
+    .filter-pill { flex-shrink: 0; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); background: var(--card-elevated); color: var(--muted); }
 
-    /* Bar Chart (Category) */
-    .bar-chart {
+    /* Charts */
+    .bar-chart { display: flex; align-items: flex-end; justify-content: space-around; gap: 8px; padding: 8px 4px 0; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+    .bar-track { width: 100%; max-width: 58px; border-radius: 10px; background: var(--track); display: flex; align-items: flex-end; padding: 3px; overflow: hidden; }
+    .bar-fill { width: 100%; border-radius: 7px; transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .donut-layout {
       display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      gap: 8px;
-      padding: 8px 4px 0;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
     }
-    .bar-col {
+    .donut-wrap { position: relative; width: 170px; height: 170px; flex-shrink: 0; }
+    .donut-center {
+      position: absolute;
+      inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      flex: 1;
-      min-width: 0;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
     }
-    .bar-track {
-      width: 100%;
-      max-width: 58px;
-      border-radius: 10px;
-      background: var(--track);
-      display: flex;
-      align-items: flex-end;
-      padding: 3px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      width: 100%;
-      border-radius: 7px;
-      transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .donut-legend { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 190px; }
 
-    /* Segmented toggle */
-    .segmented {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2px;
-      background: var(--card-elevated);
-    }
-    .segmented button {
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 8px;
-      color: var(--muted);
-    }
-    .segmented button.active {
-      background: var(--card);
-      color: var(--fg);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.18);
-    }
+    /* Segmented */
+    .segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; padding: 2px; background: var(--card-elevated); }
+    .segmented button { padding: 5px 11px; font-size: 12px; font-weight: 700; border-radius: 8px; color: var(--muted); }
+    .segmented button.active { background: var(--card); color: var(--fg); box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
 
-    /* Form Controls */
+    /* Forms */
     .field { display: flex; flex-direction: column; gap: 6px; }
-    .field label, .field-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-    }
+    .field label, .field-label { font-size: 12px; font-weight: 700; color: var(--muted); }
     .input, .select, .textarea {
       width: 100%;
       padding: 10px 12px;
@@ -646,107 +544,38 @@
       font-size: 14px;
       outline: none;
     }
-    .input:focus, .select:focus, .textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.22);
-    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
     .input-rm-wrap { position: relative; }
-    .input-rm-prefix {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .input-rm { padding-left: 44px; font-size: 18px; font-weight: 800; }
+    .input-rm-prefix { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-weight: 800; font-size: 13px; color: var(--muted); }
+    .input-rm { padding-left: 44px; font-size: 20px; font-weight: 800; }
 
     .chips-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--card-elevated);
-      border: 1px solid var(--border);
-      color: var(--fg);
-    }
-    .chip-muted { color: var(--muted); font-weight: 500; }
+    .chip { padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--card-elevated); border: 1px solid var(--border); color: var(--fg); }
+    .chip-muted { color: var(--muted); font-weight: 600; }
 
-    .search-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .search-wrap {
-      position: relative;
-      flex: 1;
-      min-width: 180px;
-    }
-    .search-icon {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      pointer-events: none;
-    }
+    .search-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .search-wrap { position: relative; flex: 1; min-width: 180px; }
+    .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
     .search-input { padding-left: 34px; font-size: 13px; padding-top: 8px; padding-bottom: 8px; }
     .select-sm { width: auto; font-size: 13px; padding: 8px 10px; }
 
-    /* Record Groups */
-    .record-group {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
-    .record-group-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 14px;
-      background: var(--card-elevated);
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .record-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 14px;
-      border-top: 1px solid var(--border-soft);
-    }
-    .mini-act {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--border-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-    }
+    .record-group { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .record-group-head { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: var(--card-elevated); font-size: 12px; font-weight: 700; }
+    .record-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-top: 1px solid var(--border-soft); }
+    .mini-act { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: center; color: var(--muted); }
     .mini-act-del { color: var(--error); }
 
-    /* Backup Box */
-    .backup-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-    @media (min-width: 560px) {
-      .backup-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
+    .backup-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 560px) { .backup-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
     /* Modals */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      z-index: 60;
+      z-index: 70;
       background: var(--backdrop);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -759,38 +588,38 @@
       overflow-y: auto;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 18px;
       box-shadow: var(--shadow);
-      animation: fadeUp 0.2s ease-out;
+      animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .modal-sm { max-width: 360px; }
+    .modal-sm { max-width: 370px; }
     .modal-xs { max-width: 320px; }
     .modal-lg { max-width: 520px; }
-    .modal-title { margin: 0; font-size: 16px; font-weight: 700; }
+    .modal-title { margin: 0; font-size: 16px; font-weight: 800; }
 
-    /* Toast */
     .toast {
       position: fixed;
-      bottom: max(18px, env(safe-area-inset-bottom));
+      bottom: calc(var(--bottom-nav-h) + max(14px, env(safe-area-inset-bottom)));
       left: 50%;
       transform: translateX(-50%);
-      z-index: 80;
+      z-index: 90;
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--primary);
       color: var(--fg);
-      padding: 9px 16px;
-      border-radius: 12px;
+      padding: 10px 18px;
+      border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       box-shadow: var(--shadow);
       max-width: calc(100vw - 24px);
       text-align: center;
-      animation: fadeUp 0.2s ease-out;
+      animation: popIn 0.18s ease-out;
     }
+    @media (min-width: 680px) { .toast { bottom: 24px; } }
 
     .footer {
-      padding: 12px 0 8px;
+      padding: 10px 0 6px;
       border-top: 1px solid var(--border-soft);
       font-size: 12px;
       color: var(--muted);
@@ -799,13 +628,16 @@
       justify-content: space-between;
       gap: 6px;
     }
-
     .overflow-x { overflow-x: auto; }
     svg.chart-svg { width: 100%; min-width: 380px; height: auto; display: block; }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
   </style>
 </head>
@@ -816,88 +648,110 @@
     <header class="header">
       <div class="brand">
         <div class="brand-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
             <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
           </svg>
         </div>
         <div class="min-w-0">
-          <h1>အသုံးစရိတ် App <span class="rm-badge">RM</span></h1>
-          <p class="truncate">မလေးရှား လစဉ်ဈေးဝယ်နှင့် အသုံးစရိတ် (Offline App)</p>
+          <h1>အသုံးစရိတ် <span class="rm-badge">RM</span></h1>
+          <p class="truncate">မလေးရှား ဈေးဝယ်နှင့် လစဉ်စာရင်း</p>
         </div>
       </div>
 
       <div class="header-actions">
-        <button id="btn-install-pwa" type="button" class="btn hidden" style="color: var(--success); border-color: rgba(16,185,129,0.4);">
+        <button id="btn-install-pwa" type="button" class="btn hidden" style="color:var(--success);border-color:rgba(16,185,129,0.4);">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>App သွင်းမည်</span>
+          <span>Install</span>
         </button>
 
-        <button id="btn-theme" type="button" class="btn btn-icon" title="Dark / Light ပြောင်းရန်" aria-label="Dark / Light ပြောင်းရန်">
+        <button id="btn-open-fx" type="button" class="btn" title="RM ⇄ Ks ပြောင်းရန်" style="color:var(--other);border-color:var(--other-border);">
+          <span>RM⇄Ks</span>
+        </button>
+
+        <button id="btn-theme" type="button" class="btn btn-icon" title="Dark / Light" aria-label="Dark / Light">
           <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
           <svg id="theme-icon-moon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
 
-        <button id="btn-open-budget" type="button" class="btn">
-          <svg width="15" height="15" style="color:var(--warning)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span>ဝင်ငွေ / Budget</span>
-        </button>
-
-        <button id="btn-open-add" type="button" class="btn btn-primary">
+        <button id="btn-open-add-desktop" type="button" class="btn btn-primary desktop-only">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           <span>ထည့်မည်</span>
         </button>
       </div>
     </header>
 
-    <!-- Nav & Month Selector -->
-    <nav class="nav-bar" aria-label="အပိုင်းရွေးရန်">
-      <div class="tabs" role="tablist">
-        <button type="button" data-tab="overview" class="tab-btn active">ခြုံငုံ</button>
-        <button type="button" data-tab="grocery" class="tab-btn">ဈေးဝယ် (<span id="tab-grocery-count">0</span>)</button>
-        <button type="button" data-tab="charts" class="tab-btn">Chart</button>
-        <button type="button" data-tab="records" class="tab-btn">မှတ်တမ်း (<span id="tab-record-count">0</span>)</button>
-      </div>
-      <div class="month-nav">
+    <!-- Month Switcher + Budget Action -->
+    <div class="quick-strip">
+      <div class="month-pill">
         <button id="btn-prev-month" type="button" class="nav-arrow" aria-label="ယခင်လ">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
         <span id="month-label" class="month-label tabular"></span>
         <button id="btn-next-month" type="button" class="nav-arrow" aria-label="နောက်လ">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
       </div>
+
+      <button id="btn-open-budget" type="button" class="btn">
+        <svg width="14" height="14" style="color:var(--warning)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>ဝင်ငွေ / Budget</span>
+      </button>
+    </div>
+
+    <!-- Desktop Tabs -->
+    <nav class="desktop-tabs" aria-label="အပိုင်းရွေးရန်">
+      <button type="button" data-tab="overview" class="tab-btn active">ခြုံငုံကြည့်ရန်</button>
+      <button type="button" data-tab="grocery" class="tab-btn">ဈေးဝယ် (<span id="tab-grocery-count">0</span>)</button>
+      <button type="button" data-tab="charts" class="tab-btn">လစဉ် Chart</button>
+      <button type="button" data-tab="records" class="tab-btn">မှတ်တမ်း (<span id="tab-record-count">0</span>)</button>
     </nav>
 
-    <!-- Budget Alert Banner -->
+    <!-- Budget Alert -->
     <div id="budget-alert" class="hidden"></div>
 
     <!-- TAB: OVERVIEW -->
     <section id="panel-overview" class="panel">
-      <!-- Hero Summary -->
-      <div class="card stack-md">
-        <div class="row-start">
-          <div class="flex-center min-w-0">
-            <div class="hero-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
-            </div>
-            <div class="min-w-0">
-              <p class="text-xs text-muted" style="margin:0" id="hero-month-caption">ဒီလ စုစုပေါင်း အသုံးစရိတ်</p>
-              <p class="hero-total tabular" id="hero-month-total">RM 0.00</p>
+      <!-- Premium Fintech Hero Card with Circular Budget Ring -->
+      <div class="hero-card stack-md">
+        <div class="hero-top">
+          <div class="min-w-0">
+            <p class="text-xs text-muted" style="margin:0" id="hero-month-caption">ဒီလ စုစုပေါင်း အသုံးစရိတ်</p>
+            <p class="hero-total tabular" id="hero-month-total">RM 0.00</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+              <span class="pill tabular" id="hero-savings-pill" style="background:rgba(16,185,129,0.16);color:var(--success)">စုငွေ 0%</span>
+              <span class="pill tabular" id="hero-status-pill" style="background:var(--card-elevated);color:var(--muted)">ပုံမှန်</span>
             </div>
           </div>
 
-          <button type="button" id="btn-hero-edit-money" class="income-btn">
-            <p class="text-xs text-muted" style="margin:0">လစဉ် ဝင်ငွေ / လစာ ✎</p>
-            <p class="text-sm font-bold tabular" style="margin:1px 0 0" id="hero-income-text">RM 0.00</p>
-            <p class="text-xs font-semibold tabular" style="margin:1px 0 0" id="hero-net-remaining"></p>
-          </button>
+          <!-- Circular SVG Budget Gauge -->
+          <div class="ring-wrap" aria-label="Budget သုံးစွဲမှုရာခိုင်နှုန်း">
+            <svg class="ring-svg" viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="33" fill="none" stroke="var(--track)" stroke-width="8" />
+              <circle id="budget-ring-arc" cx="40" cy="40" r="33" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" stroke-dasharray="207.35" stroke-dashoffset="207.35" style="transition:stroke-dashoffset 0.5s cubic-bezier(0.22,1,0.36,1), stroke 0.25s ease" />
+            </svg>
+            <div class="ring-center">
+              <span id="ring-pct-text" class="ring-pct tabular">0%</span>
+              <span class="ring-sub">Budget</span>
+            </div>
+          </div>
         </div>
+
+        <button type="button" id="btn-hero-edit-money" class="hero-income-row">
+          <div>
+            <span class="text-xs text-muted">လစဉ် ဝင်ငွေ / လစာ ✎</span>
+            <div class="text-sm font-bold tabular" id="hero-income-text">RM 0.00</div>
+          </div>
+          <div style="text-align:right">
+            <span class="text-xs text-muted">လစာလက်ကျန်</span>
+            <div class="text-sm font-bold tabular" id="hero-net-remaining">RM 0.00</div>
+          </div>
+        </button>
 
         <div class="mini-grid-3">
           <div class="stat-box">
             <p class="stat-label">Budget ကန့်သတ်</p>
-            <p class="stat-val tabular" id="hero-budget-text">RM 0</p>
+            <p class="stat-val tabular" id="hero-budget-text">RM 0.00</p>
           </div>
           <div class="stat-box">
             <p class="stat-label">Budget လက်ကျန်</p>
@@ -908,23 +762,16 @@
             <p class="stat-val tabular" id="hero-daily-guide">RM 0.00</p>
           </div>
         </div>
-
-        <div class="stack-sm" style="gap:5px">
-          <div class="progress-track">
-            <div id="budget-progress-bar" class="progress-fill" style="width:0%; background:#10b981;"></div>
-          </div>
-          <div class="row-between text-xs text-muted tabular">
-            <span id="budget-pct-label">Budget 0% သုံးပြီး</span>
-            <span id="budget-status-label">ပုံမှန်</span>
-          </div>
-        </div>
       </div>
+
+      <!-- Smart Insight Strip -->
+      <div id="smart-insight" class="insight-strip hidden"></div>
 
       <!-- Daily / Monthly Cards -->
       <div class="grid-2">
         <button type="button" id="card-period-daily" class="interactive-card" style="--accent-color:#38bdf8;">
-          <div class="flex-center text-xs font-semibold" style="gap:6px; color:#38bdf8;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <div class="flex-center text-xs font-bold" style="gap:6px; color:#38bdf8;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             <span>တစ်နေ့ (ယနေ့)</span>
           </div>
           <p class="amount-lg tabular truncate" id="daily-total">RM 0.00</p>
@@ -932,8 +779,8 @@
         </button>
 
         <button type="button" id="card-period-monthly" class="interactive-card" style="--accent-color:#6366f1;">
-          <div class="flex-center text-xs font-semibold" style="gap:6px; color:#6366f1;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+          <div class="flex-center text-xs font-bold" style="gap:6px; color:#6366f1;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
             <span id="monthly-card-label">တစ်လ</span>
           </div>
           <p class="amount-lg tabular truncate" id="monthly-total">RM 0.00</p>
@@ -944,13 +791,13 @@
       <!-- 4 Category Cards (Tap to Add directly!) -->
       <div class="stack-sm">
         <div class="row-wrap" style="gap:4px">
-          <h2 class="text-sm font-semibold" style="margin:0">အမျိုးအစားအလိုက် အသုံးစရိတ်</h2>
-          <span class="text-xs text-muted">ကတ်တစ်ခုကို နှိပ်ပြီး တန်းရေးနိုင်ပါတယ်</span>
+          <h2 class="text-sm font-bold" style="margin:0">အမျိုးအစားအလိုက် အသုံးစရိတ်</h2>
+          <span class="text-xs text-muted">ကတ်ကို နှိပ်ပြီး တန်းရေးပါ</span>
         </div>
         <div id="category-grid" class="grid-2"></div>
       </div>
 
-      <!-- Overview Grocery Trip Tracker -->
+      <!-- Overview Grocery Summary -->
       <div class="card stack-md" style="border-color: var(--food-border);">
         <div class="row-wrap">
           <div class="flex-center min-w-0">
@@ -963,7 +810,7 @@
             </div>
           </div>
           <div class="flex-center" style="gap:8px">
-            <button type="button" id="btn-ov-add-grocery" class="btn btn-amber-soft">+ ဈေးဝယ်ထည့်မည်</button>
+            <button type="button" id="btn-ov-add-grocery" class="btn btn-amber-soft">+ ဈေးဝယ်</button>
             <button type="button" data-goto-tab="grocery" class="btn-link">အပြည့် →</button>
           </div>
         </div>
@@ -974,7 +821,7 @@
       <div class="grid-md-2">
         <div class="card stack-md">
           <div class="row-between">
-            <h2 class="text-sm font-semibold" style="margin:0">အမျိုးအစား Chart</h2>
+            <h2 class="text-sm font-bold" style="margin:0">အမျိုးအစား Chart</h2>
             <button type="button" data-goto-tab="charts" class="btn-link">အသေးစိတ် →</button>
           </div>
           <div id="mini-bar-chart"></div>
@@ -982,7 +829,7 @@
 
         <div class="card stack-md">
           <div class="row-between">
-            <h2 class="text-sm font-semibold truncate" style="margin:0" id="recent-list-title">နောက်ဆုံး မှတ်တမ်းများ</h2>
+            <h2 class="text-sm font-bold truncate" style="margin:0" id="recent-list-title">နောက်ဆုံး မှတ်တမ်းများ</h2>
             <button type="button" data-goto-tab="records" class="btn-link">အားလုံး →</button>
           </div>
           <div id="recent-filter-pills" class="pills-row"></div>
@@ -994,39 +841,39 @@
     <!-- TAB: GROCERY TRIPS -->
     <section id="panel-grocery" class="panel hidden">
       <div class="card stack-lg">
-        <div class="row-start">
+        <div class="row-wrap">
           <div>
-            <h2 style="margin:0; font-size:16px; font-weight:700" id="grocery-page-title">ဈေးဝယ် အခေါက်ရေနှင့် ကုန်ကျစရိတ်</h2>
-            <p class="text-xs text-muted" style="margin:2px 0 0" id="grocery-page-subtitle">တစ်ခေါက်ချင်း ဘယ်လောက်ကုန်ကျခဲ့လဲ အသေးစိတ်</p>
+            <h2 style="margin:0; font-size:16px; font-weight:800" id="grocery-page-title">ဈေးဝယ် အခေါက်ရေ</h2>
+            <p class="text-xs text-muted" style="margin:2px 0 0">တစ်ခေါက်ချင်း ဘယ်လောက်ကုန်ကျခဲ့လဲ အသေးစိတ်</p>
           </div>
-          <button type="button" id="btn-grocery-add" class="btn btn-amber">+ ဈေးဝယ်အသစ် ထည့်မည်</button>
+          <button type="button" id="btn-grocery-add" class="btn btn-amber">+ ဈေးဝယ်ထည့်မည်</button>
         </div>
 
         <div class="mini-grid-3">
           <div class="stat-box">
             <p class="stat-label">သွားခဲ့သည့် အခေါက်</p>
-            <p class="amount-lg tabular" style="color:var(--food); margin-top:2px" id="g-stat-trips">0 ခေါက်</p>
+            <p class="stat-val tabular" style="color:var(--food)" id="g-stat-trips">0 ခေါက်</p>
           </div>
           <div class="stat-box">
             <p class="stat-label">စုစုပေါင်း ကုန်ကျငွေ</p>
-            <p class="stat-val tabular" id="g-stat-total" style="margin-top:4px">RM 0.00</p>
+            <p class="stat-val tabular" id="g-stat-total">RM 0.00</p>
           </div>
           <div class="stat-box">
             <p class="stat-label">တစ်ခေါက် ပျမ်းမျှ</p>
-            <p class="stat-val tabular" id="g-stat-avg" style="margin-top:4px">RM 0.00</p>
+            <p class="stat-val tabular" id="g-stat-avg">RM 0.00</p>
           </div>
         </div>
 
         <div class="stack-sm">
-          <h3 class="text-xs font-semibold text-muted" style="margin:0" id="grocery-trips-heading">တစ်ခေါက်ချင်း ကုန်ကျစရိတ်</h3>
+          <h3 class="text-xs font-bold text-muted" style="margin:0" id="grocery-trips-heading">တစ်ခေါက်ချင်း ကုန်ကျစရိတ်</h3>
           <div id="grocery-trip-list" class="stack-sm"></div>
         </div>
       </div>
 
       <div class="card stack-md">
         <div>
-          <h3 style="margin:0; font-size:16px; font-weight:700">လအလိုက် ဈေးဝယ် အခေါက်ရေ နှိုင်းယှဉ်ချက်</h3>
-          <p class="text-xs text-muted" style="margin:2px 0 0">လတစ်ခုကို နှိပ်ရင် အဲဒီလရဲ့ တစ်ခေါက်ချင်း စာရင်းကို ကြည့်နိုင်ပါတယ်</p>
+          <h3 style="margin:0; font-size:16px; font-weight:800">လအလိုက် ဈေးဝယ် အခေါက်ရေ နှိုင်းယှဉ်ချက်</h3>
+          <p class="text-xs text-muted" style="margin:2px 0 0">လတစ်ခုကို နှိပ်ရင် အဲဒီလရဲ့ အသေးစိတ်ကို ပြပေးပါမယ်</p>
         </div>
         <div id="grocery-monthly-table" class="stack-sm"></div>
       </div>
@@ -1034,10 +881,11 @@
 
     <!-- TAB: CHARTS -->
     <section id="panel-charts" class="panel hidden">
-      <div class="card stack-lg">
+      <!-- Interactive Donut Chart Card -->
+      <div class="card stack-md">
         <div class="row-wrap">
           <div>
-            <h2 style="margin:0; font-size:16px; font-weight:700">အမျိုးအစားအလိုက် Bar Chart</h2>
+            <h2 style="margin:0; font-size:16px; font-weight:800">အသုံးစရိတ် အချိုးအစား (Donut Chart)</h2>
             <p class="text-xs text-muted" style="margin:2px 0 0" id="chart-cat-subtitle"></p>
           </div>
           <div class="segmented">
@@ -1045,14 +893,20 @@
             <button type="button" data-chart-scope="day" class="chart-scope-btn">တစ်နေ့</button>
           </div>
         </div>
-        <div id="full-category-chart"></div>
-        <div id="chart-breakdown-list" class="grid-2" style="padding-top:10px; border-top:1px solid var(--border-soft);"></div>
+        <div id="donut-chart-area" class="donut-layout"></div>
       </div>
 
+      <!-- Bar Chart Card -->
+      <div class="card stack-md">
+        <h2 style="margin:0; font-size:16px; font-weight:800">အမျိုးအစားအလိုက် Bar Chart</h2>
+        <div id="full-category-chart"></div>
+      </div>
+
+      <!-- 6-Month Spending Trend -->
       <div class="card stack-md">
         <div class="row-wrap">
           <div>
-            <h2 style="margin:0; font-size:16px; font-weight:700">လစဉ် အသုံးစရိတ် နှိုင်းယှဉ်ချက်</h2>
+            <h2 style="margin:0; font-size:16px; font-weight:800">လစဉ် အသုံးစရိတ် နှိုင်းယှဉ်ချက်</h2>
             <p class="text-xs text-muted" style="margin:2px 0 0">နောက်ဆုံး ၆ လအတွင်း စုစုပေါင်း (RM) နှင့် Budget မျဉ်း</p>
           </div>
           <div class="flex-center text-xs text-muted" style="gap:12px">
@@ -1063,9 +917,10 @@
         <div id="monthly-trend-chart" class="overflow-x"></div>
       </div>
 
+      <!-- 6-Month Grocery Trip Trend -->
       <div class="card stack-md">
         <div>
-          <h2 style="margin:0; font-size:16px; font-weight:700">လအလိုက် ဈေးဝယ် အခေါက်ရေ</h2>
+          <h2 style="margin:0; font-size:16px; font-weight:800">လအလိုက် ဈေးဝယ် အခေါက်ရေ</h2>
           <p class="text-xs text-muted" style="margin:2px 0 0">နောက်ဆုံး ၆ လအတွင်း တစ်လကို ဘယ်နှစ်ခေါက် ဈေးသွားခဲ့လဲ</p>
         </div>
         <div id="grocery-trip-trend-chart" class="overflow-x"></div>
@@ -1074,21 +929,22 @@
 
     <!-- TAB: RECORDS & BACKUP -->
     <section id="panel-records" class="panel hidden">
-      <!-- Backup / Restore / CSV Card -->
       <div class="card stack-sm">
-        <div class="row-between">
-          <div>
-            <h2 class="text-sm font-bold" style="margin:0">ဒေတာ Backup &amp; Export</h2>
-            <p class="text-xs text-muted" style="margin:1px 0 0">ဖုန်းပြောင်းရင် မပျောက်အောင် Backup သိမ်းထားနိုင်ပါတယ်</p>
-          </div>
+        <div>
+          <h2 class="text-sm font-bold" style="margin:0">ဒေတာ Backup, CSV &amp; မျှဝေရန်</h2>
+          <p class="text-xs text-muted" style="margin:1px 0 0">ဖုန်းပြောင်းရင် မပျောက်အောင် Backup သိမ်းထားပါ</p>
         </div>
         <div class="backup-grid">
+          <button id="btn-copy-summary" type="button" class="btn">
+            <svg width="14" height="14" style="color:var(--primary)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>အကျဉ်းချုပ် Copy</span>
+          </button>
           <button id="btn-export-csv" type="button" class="btn">
             <svg width="14" height="14" style="color:var(--other)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>CSV (Excel)</span>
           </button>
           <button id="btn-backup-json" type="button" class="btn">
-            <svg width="14" height="14" style="color:var(--success)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <svg width="14" height="14" style="color:var(--success)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
             <span>Backup သိမ်း</span>
           </button>
           <button id="btn-restore-json" type="button" class="btn">
@@ -1099,7 +955,6 @@
         <input id="restore-file-input" type="file" accept=".json,application/json" class="hidden" />
       </div>
 
-      <!-- Search & Filters -->
       <div class="card stack-md">
         <div class="search-bar">
           <div class="search-wrap">
@@ -1133,10 +988,35 @@
     </section>
 
     <footer class="footer">
-      <span>Malaysian Ringgit (RM) • Offline သုံးနိုင်သော PWA App</span>
-      <span>ဒေတာများကို သင့်ဖုန်း/Browser ထဲတွင်သာ သိမ်းဆည်းထားပါသည်။</span>
+      <span>Malaysian Ringgit (RM) • Offline PWA App</span>
+      <span>ဒေတာများကို သင့်ဖုန်းထဲတွင်သာ သိမ်းဆည်းထားပါသည်။</span>
     </footer>
   </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="အောက်ခြေမီနူး">
+    <button type="button" data-tab="overview" class="bnav-btn active">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>ခြုံငုံ</span>
+    </button>
+    <button type="button" data-tab="grocery" class="bnav-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>ဈေးဝယ်</span>
+    </button>
+    <div class="bnav-fab-wrap">
+      <button id="btn-fab-add" type="button" class="bnav-fab" aria-label="အသုံးစရိတ် ထည့်မည်">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+    <button type="button" data-tab="charts" class="bnav-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Chart</span>
+    </button>
+    <button type="button" data-tab="records" class="bnav-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span>မှတ်တမ်း</span>
+    </button>
+  </nav>
 
   <!-- MODAL: Add / Edit Expense -->
   <div id="expense-modal" class="modal-overlay hidden">
@@ -1153,13 +1033,12 @@
 
       <form id="expense-form" class="stack-md">
         <input type="hidden" id="form-id" />
-
         <div class="field">
           <span class="field-label">အမျိုးအစား</span>
           <div id="form-category-picker" class="grid-2" style="gap:8px"></div>
         </div>
 
-        <div id="grocery-trip-hint" class="hidden" style="background:var(--food-soft); color:var(--food); border-radius:10px; padding:8px 11px; font-size:12px; font-weight:600;"></div>
+        <div id="grocery-trip-hint" class="hidden" style="background:var(--food-soft); color:var(--food); border-radius:10px; padding:8px 11px; font-size:12px; font-weight:700;"></div>
 
         <div class="field">
           <label for="form-amount">ပမာဏ (RM — ဆင့်ပါ ရိုက်လို့ရပါတယ်)</label>
@@ -1167,6 +1046,7 @@
             <span class="input-rm-prefix">RM</span>
             <input id="form-amount" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="65.50" class="input input-rm tabular" />
           </div>
+          <div id="form-mmk-preview" class="hidden text-xs font-bold tabular" style="color:var(--other);"></div>
           <div class="chips-row">
             <button type="button" data-quick-amt="5" class="chip tabular">+5</button>
             <button type="button" data-quick-amt="10" class="chip tabular">+10</button>
@@ -1190,7 +1070,7 @@
 
         <div id="form-error" class="hidden text-xs" style="color:var(--error);"></div>
 
-        <div class="row-between" style="padding-top:6px">
+        <div class="row-between" style="padding-top:4px">
           <button type="button" id="form-delete-btn" class="btn hidden" style="color:var(--error);">ဖျက်မည်</button>
           <div class="flex-center" style="margin-left:auto; gap:8px">
             <button type="button" data-close-modal="expense-modal" class="btn">ပယ်ဖျက်မည်</button>
@@ -1217,7 +1097,7 @@
           <label for="income-input">လစဉ် ဝင်ငွေ / လစာ (RM)</label>
           <div class="input-rm-wrap">
             <span class="input-rm-prefix">RM</span>
-            <input id="income-input" type="number" inputmode="decimal" min="0" step="0.01" required class="input input-rm tabular" style="font-size:16px" />
+            <input id="income-input" type="number" inputmode="decimal" min="0" step="0.01" required class="input input-rm tabular" style="font-size:17px" />
           </div>
           <div class="chips-row">
             <button type="button" data-quick-income="1700" class="chip tabular">1,700</button>
@@ -1231,7 +1111,7 @@
           <label for="budget-input">လစဉ် Budget ကန့်သတ်ချက် (RM)</label>
           <div class="input-rm-wrap">
             <span class="input-rm-prefix">RM</span>
-            <input id="budget-input" type="number" inputmode="decimal" min="1" step="0.01" required class="input input-rm tabular" style="font-size:16px" />
+            <input id="budget-input" type="number" inputmode="decimal" min="1" step="0.01" required class="input input-rm tabular" style="font-size:17px" />
           </div>
           <div class="chips-row">
             <button type="button" data-quick-budget="1000" class="chip tabular">1,000</button>
@@ -1251,6 +1131,52 @@
     </div>
   </div>
 
+  <!-- MODAL: RM <-> MMK Remittance Calculator -->
+  <div id="fx-modal" class="modal-overlay hidden">
+    <div class="modal-box modal-sm stack-md">
+      <div class="row-between">
+        <h3 class="modal-title">🇲🇾 RM ⇄ 🇲🇲 ကျပ် တွက်စက်</h3>
+        <button type="button" data-close-modal="fx-modal" class="mini-act" aria-label="ပိတ်ရန်">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-muted" style="margin:0">
+        မိဘပို့ငွေ ထည့်တဲ့အခါ ကျပ်ဘယ်လောက်ရမလဲ အလိုအလျောက် ပြပေးဖို့ ယနေ့ ငွေလဲနှုန်းကို ပြင်သိမ်းထားနိုင်ပါတယ်။
+      </p>
+
+      <div class="field">
+        <label for="fx-rate-input">ယနေ့ ငွေလဲနှုန်း (1 RM = ? Ks)</label>
+        <input id="fx-rate-input" type="number" inputmode="decimal" min="1" step="1" class="input tabular font-bold" />
+        <div class="chips-row">
+          <button type="button" data-quick-rate="950" class="chip tabular">950</button>
+          <button type="button" data-quick-rate="1000" class="chip tabular">1,000</button>
+          <button type="button" data-quick-rate="1050" class="chip tabular">1,050</button>
+          <button type="button" data-quick-rate="1100" class="chip tabular">1,100</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fx-rm-input">Malaysian Ringgit (RM)</label>
+        <input id="fx-rm-input" type="number" inputmode="decimal" min="0" step="0.01" placeholder="500" class="input tabular font-bold" style="font-size:17px" />
+      </div>
+
+      <div class="field">
+        <label for="fx-mmk-input">မြန်မာကျပ် (Ks)</label>
+        <input id="fx-mmk-input" type="number" inputmode="decimal" min="0" step="100" placeholder="500000" class="input tabular font-bold" style="font-size:17px" />
+      </div>
+
+      <div class="stat-box" style="background:var(--other-soft);border-color:var(--other-border);">
+        <span class="text-xs font-semibold" style="color:var(--other)">ဒီလ မိဘပို့ငွေ စုစုပေါင်း</span>
+        <span class="text-sm font-bold tabular" style="color:var(--other)" id="fx-month-parent-total">RM 0.00</span>
+      </div>
+
+      <div class="flex-center" style="justify-content:flex-end; gap:8px">
+        <button type="button" data-close-modal="fx-modal" class="btn">ပိတ်မည်</button>
+        <button type="button" id="btn-save-fx-rate" class="btn btn-primary">ငွေလဲနှုန်း သိမ်းမည်</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: Confirm -->
   <div id="confirm-modal" class="modal-overlay hidden">
     <div class="modal-box modal-xs stack-md">
@@ -1267,13 +1193,13 @@
   <div id="csv-modal" class="modal-overlay hidden">
     <div class="modal-box modal-lg stack-md">
       <div class="row-between">
-        <h3 class="modal-title">CSV ဖိုင် ထုတ်ယူပြီးပါပြီ</h3>
+        <h3 id="text-modal-title" class="modal-title">CSV ဖိုင် ထုတ်ယူပြီးပါပြီ</h3>
         <button type="button" data-close-modal="csv-modal" class="mini-act" aria-label="ပိတ်ရန်">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <p class="text-xs text-muted" style="margin:0" id="csv-modal-desc"></p>
-      <textarea id="csv-textarea" readonly rows="8" class="textarea" style="font-family:monospace; font-size:12px;"></textarea>
+      <textarea id="csv-textarea" readonly rows="8" class="textarea" style="font-size:12px;"></textarea>
       <div class="flex-center" style="justify-content:flex-end; gap:8px">
         <button type="button" id="btn-copy-csv" class="btn btn-primary">Copy ကူးမည်</button>
         <button type="button" data-close-modal="csv-modal" class="btn">ပိတ်မည်</button>
@@ -1348,6 +1274,10 @@
         });
         return val < 0 ? `-RM ${abs}` : `RM ${abs}`;
       }
+      function formatKs(rmAmount) {
+        const ks = Math.round((Number(rmAmount) || 0) * (state.settings.fxRate || 1000));
+        return `${ks.toLocaleString('en-US')} Ks`;
+      }
       function formatPct(amt, total) {
         if (total <= 0 || amt <= 0) return '0%';
         const p = (amt / total) * 100;
@@ -1360,8 +1290,7 @@
       }
       function makeDateInCurrentMonth(dayNum) {
         const now = new Date();
-        const maxD = getDaysInMonth(now.getFullYear(), now.getMonth());
-        const clamped = Math.min(Math.max(1, dayNum), Math.min(maxD, now.getDate()));
+        const clamped = Math.min(Math.max(1, dayNum), Math.min(getDaysInMonth(now.getFullYear(), now.getMonth()), now.getDate()));
         return toDateStr(new Date(now.getFullYear(), now.getMonth(), clamped));
       }
       function makeDateInPrevMonth(monthsAgo, dayNum) {
@@ -1382,15 +1311,13 @@
           { id: 't3', date: makeDateInCurrentMonth(19), category: 'transport', amount: 20.00, note: 'Grab ကားခ' },
           { id: 'r1', date: makeDateInCurrentMonth(1), category: 'rent', amount: 250.00, note: 'အိမ်လခ' },
           { id: 'm1', date: makeDateInCurrentMonth(3), category: 'other', amount: 550.00, note: 'မိဘပို့ငွေ' },
-
-          { id: 'p1_g1', date: makeDateInPrevMonth(1, 3), category: 'food', amount: 92.00, note: 'ဈေးဝယ် (ဆန်/ဆီ)' },
-          { id: 'p1_g2', date: makeDateInPrevMonth(1, 10), category: 'food', amount: 68.50, note: 'ဈေးဝယ် (အသား/ငါး)' },
-          { id: 'p1_g3', date: makeDateInPrevMonth(1, 18), category: 'food', amount: 79.00, note: "ဈေးဝယ် (Lotus's)" },
-          { id: 'p1_g4', date: makeDateInPrevMonth(1, 26), category: 'food', amount: 64.50, note: 'ဈေးဝယ် (အသီးအရွက်)' },
+          { id: 'p1_g1', date: makeDateInPrevMonth(1, 3), category: 'food', amount: 92.00, note: 'ဈေးဝယ်' },
+          { id: 'p1_g2', date: makeDateInPrevMonth(1, 10), category: 'food', amount: 68.50, note: 'ဈေးဝယ်' },
+          { id: 'p1_g3', date: makeDateInPrevMonth(1, 18), category: 'food', amount: 79.00, note: 'ဈေးဝယ်' },
+          { id: 'p1_g4', date: makeDateInPrevMonth(1, 26), category: 'food', amount: 64.50, note: 'ဈေးဝယ်' },
           { id: 'p1_t', date: makeDateInPrevMonth(1, 12), category: 'transport', amount: 115.00, note: 'သွားလာစရိတ်' },
           { id: 'p1_r', date: makeDateInPrevMonth(1, 2), category: 'rent', amount: 250.00, note: 'အိမ်လခ' },
           { id: 'p1_m', date: makeDateInPrevMonth(1, 5), category: 'other', amount: 550.00, note: 'မိဘပို့ငွေ' },
-
           { id: 'p2_g1', date: makeDateInPrevMonth(2, 2), category: 'food', amount: 65.00, note: 'ဈေးဝယ်' },
           { id: 'p2_g2', date: makeDateInPrevMonth(2, 7), category: 'food', amount: 58.00, note: 'ဈေးဝယ်' },
           { id: 'p2_g3', date: makeDateInPrevMonth(2, 12), category: 'food', amount: 72.50, note: 'ဈေးဝယ်' },
@@ -1400,7 +1327,6 @@
           { id: 'p2_t', date: makeDateInPrevMonth(2, 14), category: 'transport', amount: 132.00, note: 'သွားလာစရိတ်' },
           { id: 'p2_r', date: makeDateInPrevMonth(2, 2), category: 'rent', amount: 250.00, note: 'အိမ်လခ' },
           { id: 'p2_m', date: makeDateInPrevMonth(2, 5), category: 'other', amount: 500.00, note: 'မိဘပို့ငွေ' },
-
           { id: 'p3_g1', date: makeDateInPrevMonth(3, 3), category: 'food', amount: 88.00, note: 'ဈေးဝယ်' },
           { id: 'p3_g2', date: makeDateInPrevMonth(3, 9), category: 'food', amount: 55.00, note: 'ဈေးဝယ်' },
           { id: 'p3_g3', date: makeDateInPrevMonth(3, 15), category: 'food', amount: 61.50, note: 'ဈေးဝယ်' },
@@ -1408,29 +1334,12 @@
           { id: 'p3_g5', date: makeDateInPrevMonth(3, 27), category: 'food', amount: 52.50, note: 'ဈေးဝယ်' },
           { id: 'p3_t', date: makeDateInPrevMonth(3, 11), category: 'transport', amount: 110.00, note: 'သွားလာစရိတ်' },
           { id: 'p3_r', date: makeDateInPrevMonth(3, 2), category: 'rent', amount: 250.00, note: 'အိမ်လခ' },
-          { id: 'p3_m', date: makeDateInPrevMonth(3, 5), category: 'other', amount: 550.00, note: 'မိဘပို့ငွေ' },
-
-          { id: 'p4_g1', date: makeDateInPrevMonth(4, 4), category: 'food', amount: 78.00, note: 'ဈေးဝယ်' },
-          { id: 'p4_g2', date: makeDateInPrevMonth(4, 11), category: 'food', amount: 69.00, note: 'ဈေးဝယ်' },
-          { id: 'p4_g3', date: makeDateInPrevMonth(4, 19), category: 'food', amount: 81.00, note: 'ဈေးဝယ်' },
-          { id: 'p4_g4', date: makeDateInPrevMonth(4, 27), category: 'food', amount: 62.00, note: 'ဈေးဝယ်' },
-          { id: 'p4_t', date: makeDateInPrevMonth(4, 16), category: 'transport', amount: 98.00, note: 'သွားလာစရိတ်' },
-          { id: 'p4_r', date: makeDateInPrevMonth(4, 2), category: 'rent', amount: 250.00, note: 'အိမ်လခ' },
-          { id: 'p4_m', date: makeDateInPrevMonth(4, 5), category: 'other', amount: 500.00, note: 'မိဘပို့ငွေ' },
-
-          { id: 'p5_g1', date: makeDateInPrevMonth(5, 2), category: 'food', amount: 84.00, note: 'ဈေးဝယ်' },
-          { id: 'p5_g2', date: makeDateInPrevMonth(5, 8), category: 'food', amount: 59.00, note: 'ဈေးဝယ်' },
-          { id: 'p5_g3', date: makeDateInPrevMonth(5, 14), category: 'food', amount: 71.00, note: 'ဈေးဝယ်' },
-          { id: 'p5_g4', date: makeDateInPrevMonth(5, 20), category: 'food', amount: 63.00, note: 'ဈေးဝယ်' },
-          { id: 'p5_g5', date: makeDateInPrevMonth(5, 26), category: 'food', amount: 58.00, note: 'ဈေးဝယ်' },
-          { id: 'p5_t', date: makeDateInPrevMonth(5, 13), category: 'transport', amount: 120.00, note: 'သွားလာစရိတ်' },
-          { id: 'p5_r', date: makeDateInPrevMonth(5, 2), category: 'rent', amount: 250.00, note: 'အိမ်လခ' },
-          { id: 'p5_m', date: makeDateInPrevMonth(5, 5), category: 'other', amount: 550.00, note: 'မိဘပို့ငွေ' }
+          { id: 'p3_m', date: makeDateInPrevMonth(3, 5), category: 'other', amount: 550.00, note: 'မိဘပို့ငွေ' }
         ];
       }
 
       function defaultSettings() {
-        return { defaultBudget: 2000, defaultIncome: 2500, monthly: {} };
+        return { defaultBudget: 2000, defaultIncome: 2500, fxRate: 1000, monthly: {} };
       }
 
       function loadExpenses() {
@@ -1447,12 +1356,8 @@
               const cleaned = parsedV2
                 .filter(item => !(item && MEAL_SAMPLE_NOTES.has(String(item.note || '').trim())))
                 .map(item => {
-                  if (item.category === 'food' && (item.note === 'လစဉ် စားသောက်စရိတ်' || item.note === 'စားသောက်စရိတ်')) {
-                    return { ...item, note: 'ဈေးဝယ်' };
-                  }
-                  if (item.category === 'other' && item.note === 'မိသားစုပို့ငွေ & အခြား') {
-                    return { ...item, note: 'မိဘပို့ငွေ' };
-                  }
+                  if (item.category === 'food' && (item.note === 'လစဉ် စားသောက်စရိတ်' || item.note === 'စားသောက်စရိတ်')) return { ...item, note: 'ဈေးဝယ်' };
+                  if (item.category === 'other' && item.note === 'မိသားစုပို့ငွေ & အခြား') return { ...item, note: 'မိဘပို့ငွေ' };
                   return item;
                 });
               saveExpenses(cleaned);
@@ -1473,12 +1378,13 @@
         try {
           const raw = localStorage.getItem(SETTINGS_KEY_V3) || localStorage.getItem(SETTINGS_KEY_V2);
           if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object') {
+            const p = JSON.parse(raw);
+            if (p && typeof p === 'object') {
               const s = {
-                defaultBudget: Number(parsed.defaultBudget) > 0 ? roundMoney(parsed.defaultBudget) : 2000,
-                defaultIncome: Number(parsed.defaultIncome) >= 0 ? roundMoney(parsed.defaultIncome) : 2500,
-                monthly: parsed.monthly && typeof parsed.monthly === 'object' ? parsed.monthly : {}
+                defaultBudget: Number(p.defaultBudget) > 0 ? roundMoney(p.defaultBudget) : 2000,
+                defaultIncome: Number(p.defaultIncome) >= 0 ? roundMoney(p.defaultIncome) : 2500,
+                fxRate: Number(p.fxRate) > 0 ? Number(p.fxRate) : 1000,
+                monthly: p.monthly && typeof p.monthly === 'object' ? p.monthly : {}
               };
               saveSettings(s);
               return s;
@@ -1492,25 +1398,20 @@
         try { localStorage.setItem(SETTINGS_KEY_V3, JSON.stringify(s)); } catch (e) {}
       }
 
-      // Theme handling
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         document.getElementById('theme-icon-sun').classList.toggle('hidden', theme !== 'dark');
         document.getElementById('theme-icon-moon').classList.toggle('hidden', theme === 'dark');
         const meta = document.getElementById('meta-theme-color');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f172a' : '#f1f5f9');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#070d19' : '#eef2f7');
         try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
       }
 
       function initTheme() {
         let saved = null;
         try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
-        if (saved === 'light' || saved === 'dark') {
-          applyTheme(saved);
-        } else {
-          const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-          applyTheme(prefersLight ? 'light' : 'dark');
-        }
+        if (saved === 'light' || saved === 'dark') applyTheme(saved);
+        else applyTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
       }
 
       const today = new Date();
@@ -1533,61 +1434,41 @@
       };
 
       function getCurrentViewMonthKey() { return toMonthStr(state.viewYear, state.viewMonth); }
-      function getMonthBudget(k) {
-        const e = state.settings.monthly[k];
-        return (e && Number(e.budget) > 0) ? roundMoney(e.budget) : state.settings.defaultBudget;
-      }
-      function getMonthIncome(k) {
-        const e = state.settings.monthly[k];
-        return (e && Number(e.income) >= 0) ? roundMoney(e.income) : state.settings.defaultIncome;
-      }
-      function getMonthExpenses(y, m) {
-        const key = toMonthStr(y, m);
-        return state.expenses.filter(e => e.date.startsWith(key));
-      }
-      function getDayExpenses(dateStr) { return state.expenses.filter(e => e.date === dateStr); }
-      function getMonthGroceryTrips(y, m) {
-        return getMonthExpenses(y, m)
-          .filter(e => e.category === 'food')
-          .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
-      }
+      function getMonthBudget(k) { const e = state.settings.monthly[k]; return (e && Number(e.budget) > 0) ? roundMoney(e.budget) : state.settings.defaultBudget; }
+      function getMonthIncome(k) { const e = state.settings.monthly[k]; return (e && Number(e.income) >= 0) ? roundMoney(e.income) : state.settings.defaultIncome; }
+      function getMonthExpenses(y, m) { const k = toMonthStr(y, m); return state.expenses.filter(e => e.date.startsWith(k)); }
+      function getDayExpenses(d) { return state.expenses.filter(e => e.date === d); }
+      function getMonthGroceryTrips(y, m) { return getMonthExpenses(y, m).filter(e => e.category === 'food').sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id)); }
       function buildTripNumberMap() {
-        const map = new Map();
-        const byMonth = new Map();
+        const map = new Map(), byM = new Map();
         state.expenses.filter(e => e.category === 'food').forEach(e => {
           const mk = e.date.slice(0, 7);
-          if (!byMonth.has(mk)) byMonth.set(mk, []);
-          byMonth.get(mk).push(e);
+          if (!byM.has(mk)) byM.set(mk, []);
+          byM.get(mk).push(e);
         });
-        byMonth.forEach(list => {
+        byM.forEach(list => {
           list.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
-          list.forEach((e, idx) => map.set(e.id, idx + 1));
+          list.forEach((e, i) => map.set(e.id, i + 1));
         });
         return map;
       }
       function sumByCategory(items) {
-        const totals = { food: 0, transport: 0, rent: 0, other: 0 };
-        items.forEach(item => {
-          const val = Number(item.amount) || 0;
-          if (totals[item.category] !== undefined) totals[item.category] = roundMoney(totals[item.category] + val);
-          else totals.other = roundMoney(totals.other + val);
+        const t = { food: 0, transport: 0, rent: 0, other: 0 };
+        items.forEach(i => {
+          const v = Number(i.amount) || 0;
+          if (t[i.category] !== undefined) t[i.category] = roundMoney(t[i.category] + v);
+          else t.other = roundMoney(t.other + v);
         });
-        return totals;
+        return t;
       }
       function totalAmount(items) { return roundMoney(items.reduce((s, i) => s + (Number(i.amount) || 0), 0)); }
-      function escapeHtml(str) {
-        return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-      }
-      function formatDisplayDate(dateStr, includeYear = false) {
-        if (dateStr === todayStr) return 'ယနေ့';
-        const parts = dateStr.split('-');
-        if (parts.length !== 3) return dateStr;
-        const yr = parseInt(parts[0], 10);
-        const mIdx = parseInt(parts[1], 10) - 1;
-        const day = parseInt(parts[2], 10);
-        return (includeYear || yr !== today.getFullYear())
-          ? `${day} ${MM_MONTHS[mIdx] || parts[1]} ${yr}`
-          : `${day} ${MM_MONTHS[mIdx] || parts[1]}`;
+      function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+      function formatDisplayDate(ds, withYear = false) {
+        if (ds === todayStr) return 'ယနေ့';
+        const p = ds.split('-');
+        if (p.length !== 3) return ds;
+        const yr = parseInt(p[0], 10), m = parseInt(p[1], 10) - 1, d = parseInt(p[2], 10);
+        return (withYear || yr !== today.getFullYear()) ? `${d} ${MM_MONTHS[m] || p[1]} ${yr}` : `${d} ${MM_MONTHS[m] || p[1]}`;
       }
       function showToast(msg) {
         const el = document.getElementById('toast');
@@ -1598,7 +1479,7 @@
       }
 
       function renderTabs() {
-        document.querySelectorAll('.tab-btn').forEach(btn => {
+        document.querySelectorAll('[data-tab]').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.tab === state.tab);
         });
         ['overview', 'grocery', 'charts', 'records'].forEach(t => {
@@ -1615,20 +1496,12 @@
         const pct = budget > 0 ? (monthTotal / budget) * 100 : 0;
         if (monthTotal > budget) {
           box.className = 'alert alert-error';
-          box.innerHTML = `
-            <svg width="18" height="18" style="flex-shrink:0;margin-top:2px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <div>
-              <strong>သတိပေးချက် — Budget ကျော်သွားပါပြီ!</strong>
-              <div class="text-xs tabular" style="margin-top:2px">သတ်မှတ်ထားသော ${formatRM(budget)} ထက် <strong>${formatRM(monthTotal - budget)}</strong> ပိုသုံးမိနေပါသည် (${pct.toFixed(0)}%)။</div>
-            </div>`;
+          box.innerHTML = `<svg width="18" height="18" style="flex-shrink:0;margin-top:2px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div><strong>Budget ကျော်သွားပါပြီ!</strong><div class="text-xs tabular" style="margin-top:2px">${formatRM(budget)} ထက် <strong>${formatRM(monthTotal - budget)}</strong> ပိုသုံးမိနေပါသည် (${pct.toFixed(0)}%)။</div></div>`;
         } else if (pct >= 80) {
           box.className = 'alert alert-warning';
-          box.innerHTML = `
-            <svg width="18" height="18" style="flex-shrink:0;margin-top:2px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            <div>
-              <strong>Budget နီးကပ်နေပါပြီ</strong>
-              <div class="text-xs tabular" style="margin-top:2px">${pct.toFixed(0)}% သုံးပြီး — Budget လက်ကျန် <strong>${formatRM(budget - monthTotal)}</strong> သာ ကျန်ပါသည်။</div>
-            </div>`;
+          box.innerHTML = `<svg width="18" height="18" style="flex-shrink:0;margin-top:2px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <div><strong>Budget နီးကပ်နေပါပြီ</strong><div class="text-xs tabular" style="margin-top:2px">${pct.toFixed(0)}% သုံးပြီး — လက်ကျန် <strong>${formatRM(budget - monthTotal)}</strong> သာ ကျန်ပါသည်။</div></div>`;
         } else {
           box.className = 'hidden';
           box.innerHTML = '';
@@ -1661,34 +1534,47 @@
 
         const netLeft = roundMoney(income - monthTotal);
         const netEl = document.getElementById('hero-net-remaining');
-        netEl.textContent = netLeft >= 0 ? `လစာလက်ကျန် ${formatRM(netLeft)}` : `${formatRM(Math.abs(netLeft))} လိုငွေပြ`;
+        netEl.textContent = netLeft >= 0 ? formatRM(netLeft) : `${formatRM(Math.abs(netLeft))} လိုငွေ`;
         netEl.style.color = netLeft >= 0 ? 'var(--success)' : 'var(--error)';
 
-        document.getElementById('hero-budget-text').textContent = formatRM(budget, { compact: true });
+        // Savings rate pill
+        const savPill = document.getElementById('hero-savings-pill');
+        if (income > 0) {
+          const savPct = Math.round((netLeft / income) * 100);
+          savPill.textContent = netLeft >= 0 ? `စုငွေ ${savPct}%` : `လိုငွေ ${Math.abs(savPct)}%`;
+          savPill.style.background = netLeft >= 0 ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.16)';
+          savPill.style.color = netLeft >= 0 ? 'var(--success)' : 'var(--error)';
+        } else {
+          savPill.textContent = 'လစာ မထည့်ရသေး';
+          savPill.style.background = 'var(--card-elevated)';
+          savPill.style.color = 'var(--muted)';
+        }
+
+        // Budget Ring Gauge (r=33 -> circumference ≈ 207.35)
         const bDiff = roundMoney(budget - monthTotal);
         const pct = budget > 0 ? (monthTotal / budget) * 100 : 0;
-        const bRemEl = document.getElementById('hero-budget-remaining');
-        const barEl = document.getElementById('budget-progress-bar');
-        const stEl = document.getElementById('budget-status-label');
+        const circ = 2 * Math.PI * 33;
+        const arc = document.getElementById('budget-ring-arc');
+        const ringColor = bDiff < 0 ? '#ef4444' : pct >= 80 ? '#f59e0b' : '#10b981';
+        arc.style.stroke = ringColor;
+        arc.style.strokeDashoffset = String(circ * (1 - Math.min(1, Math.max(0, pct / 100))));
+        document.getElementById('ring-pct-text').textContent = `${Math.round(pct)}%`;
+        document.getElementById('ring-pct-text').style.color = ringColor;
 
+        const stPill = document.getElementById('hero-status-pill');
+        stPill.textContent = bDiff < 0 ? 'Budget ကျော်!' : pct >= 80 ? 'သတိထားရန်' : 'ထိန်းနိုင်နေ';
+        stPill.style.color = ringColor;
+
+        document.getElementById('hero-budget-text').textContent = formatRM(budget);
+        const bRemEl = document.getElementById('hero-budget-remaining');
         bRemEl.textContent = formatRM(bDiff);
-        if (bDiff >= 0) {
-          bRemEl.style.color = pct >= 80 ? 'var(--warning)' : 'var(--success)';
-          stEl.textContent = pct >= 80 ? 'သတိထားရန်' : 'ပုံမှန်';
-          barEl.style.background = pct >= 80 ? '#f59e0b' : '#10b981';
-        } else {
-          bRemEl.style.color = 'var(--error)';
-          stEl.textContent = 'Budget ကျော်!';
-          barEl.style.background = '#ef4444';
-        }
-        barEl.style.width = `${Math.min(100, Math.max(0, pct)).toFixed(1)}%`;
-        document.getElementById('budget-pct-label').textContent = `Budget ${pct.toFixed(1)}% သုံးပြီး`;
+        bRemEl.style.color = ringColor;
 
         const guideLabel = document.getElementById('hero-daily-guide-label');
         const guideEl = document.getElementById('hero-daily-guide');
         if (isCur) {
           const daysLeft = Math.max(1, daysInMonth - today.getDate() + 1);
-          guideLabel.textContent = `ကျန် ${daysLeft} ရက်/နေ့`;
+          guideLabel.textContent = `ကျန် ${daysLeft} ရက် / နေ့စဉ်`;
           guideEl.textContent = formatRM(bDiff > 0 ? bDiff / daysLeft : 0);
           guideEl.style.color = bDiff < 0 ? 'var(--error)' : 'var(--fg)';
         } else {
@@ -1698,6 +1584,21 @@
         }
 
         renderBudgetAlert(monthTotal, budget);
+
+        // Smart Insight strip
+        const insightEl = document.getElementById('smart-insight');
+        if (monthItems.length > 0) {
+          const mCat = sumByCategory(monthItems);
+          const topCat = [...CATEGORIES].sort((a, b) => (mCat[b.id] || 0) - (mCat[a.id] || 0))[0];
+          const gAvg = groceryTrips.length > 0 ? roundMoney(mCat.food / groceryTrips.length) : 0;
+          const parts = [`အများဆုံး: <strong>${topCat.label}</strong> (${formatRM(mCat[topCat.id])})`];
+          if (groceryTrips.length > 0) parts.push(`ဈေးဝယ် ${groceryTrips.length} ခေါက် (ပျမ်းမျှ ${formatRM(gAvg)})`);
+          insightEl.innerHTML = `<span style="font-size:16px">💡</span><div class="min-w-0">${parts.join(' • ')}</div>`;
+          insightEl.classList.remove('hidden');
+        } else {
+          insightEl.innerHTML = `<span style="font-size:16px">✨</span><div class="min-w-0">အောက်က ကတ် ၄ ခုထဲက တစ်ခုကို နှိပ်ပြီး ပထမဆုံး စာရင်း စမှတ်နိုင်ပါပြီ!</div>`;
+          insightEl.classList.remove('hidden');
+        }
 
         document.getElementById('daily-total').textContent = formatRM(dayTotal);
         document.getElementById('daily-count').textContent = `${dayItems.length} ကြိမ်`;
@@ -1715,7 +1616,10 @@
         const grid = document.getElementById('category-grid');
         grid.innerHTML = CATEGORIES.map(cat => {
           const amt = catTotals[cat.id] || 0;
-          const extra = cat.id === 'food' ? ` • ${groceryTrips.length} ခေါက်` : '';
+          const shareNum = scopedTotal > 0 ? Math.min(100, (amt / scopedTotal) * 100) : 0;
+          const subLine = cat.id === 'food'
+            ? `${groceryTrips.length} ခေါက်`
+            : (cat.id === 'other' && amt > 0 ? `≈ ${formatKs(amt)}` : formatPct(amt, scopedTotal));
           return `
             <button type="button" data-quick-add-cat="${cat.id}" class="interactive-card" style="border-color:${cat.borderColor};">
               <div class="row-between" style="width:100%">
@@ -1724,10 +1628,13 @@
               </div>
               <div style="width:100%">
                 <div class="row-between" style="gap:4px">
-                  <span class="text-xs text-muted truncate">${cat.label}${extra}</span>
-                  <span class="text-xs text-muted tabular">${formatPct(amt, scopedTotal)}</span>
+                  <span class="text-xs text-muted truncate">${cat.label}</span>
+                  <span class="text-xs text-muted tabular truncate">${subLine}</span>
                 </div>
-                <p class="amount-lg tabular truncate" style="margin-top:2px">${formatRM(amt)}</p>
+                <p class="amount-lg tabular truncate" style="margin:2px 0 6px">${formatRM(amt)}</p>
+                <div class="progress-track" style="height:5px">
+                  <div class="progress-fill" style="width:${shareNum.toFixed(1)}%;background:${cat.color};"></div>
+                </div>
               </div>
             </button>`;
         }).join('');
@@ -1742,25 +1649,23 @@
           ? `ဒီလ (${daysInMonth} ရက်) ဈေးဝယ် ${groceryTrips.length} ခေါက်`
           : `${formatMonthLabel(state.viewYear, state.viewMonth)} ဈေးဝယ် ${groceryTrips.length} ခေါက်`;
         document.getElementById('ov-grocery-subtitle').textContent =
-          `စုစုပေါင်း ${formatRM(gTotal)} • တစ်ခေါက် ပျမ်းမျှ ${formatRM(gAvg)}`;
+          `စုစုပေါင်း ${formatRM(gTotal)} • ပျမ်းမျှ ${formatRM(gAvg)}`;
 
         const ovTrips = document.getElementById('ov-grocery-trips');
-        if (groceryTrips.length === 0) {
-          ovTrips.innerHTML = `<div class="text-xs text-muted" style="text-align:center;padding:12px 0">ဒီလ ဈေးဝယ်မှတ်တမ်း မရှိသေးပါ</div>`;
-        } else {
-          ovTrips.innerHTML = groceryTrips.map((t, idx) => `
-            <div data-edit-id="${escapeHtml(t.id)}" role="button" tabindex="0" class="list-item">
-              <div class="flex-center min-w-0" style="flex:1">
-                <span class="trip-num tabular">${idx + 1}</span>
-                <div class="min-w-0">
-                  <p class="text-sm font-semibold truncate" style="margin:0">${idx + 1} ခေါက်မြောက် • ${escapeHtml(t.note)}</p>
-                  <p class="text-xs text-muted" style="margin:0">${formatDisplayDate(t.date)}</p>
+        ovTrips.innerHTML = groceryTrips.length === 0
+          ? `<div class="text-xs text-muted" style="text-align:center;padding:10px 0">ဒီလ ဈေးဝယ်မှတ်တမ်း မရှိသေးပါ</div>`
+          : groceryTrips.map((t, idx) => `
+              <div data-edit-id="${escapeHtml(t.id)}" role="button" tabindex="0" class="list-item">
+                <div class="flex-center min-w-0" style="flex:1">
+                  <span class="trip-num tabular">${idx + 1}</span>
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold truncate" style="margin:0">${idx + 1} ခေါက်မြောက် • ${escapeHtml(t.note)}</p>
+                    <p class="text-xs text-muted" style="margin:0">${formatDisplayDate(t.date)}</p>
+                  </div>
                 </div>
-              </div>
-              <span class="text-sm font-bold tabular">${formatRM(t.amount)}</span>
-            </div>`).join('');
-          bindRowActions(ovTrips);
-        }
+                <span class="text-sm font-bold tabular">${formatRM(t.amount)}</span>
+              </div>`).join('');
+        bindRowActions(ovTrips);
 
         renderCategoryBarChart('mini-bar-chart', catTotals, true);
 
@@ -1769,28 +1674,22 @@
         pillsEl.innerHTML = allPills.map(p => {
           const active = state.selectedCategory === p.id;
           const style = active
-            ? (p.id === 'all'
-              ? 'background:var(--primary);border-color:var(--primary);color:var(--primary-fg);'
-              : `background:${p.softBg};border-color:${p.color};color:${p.color};`)
+            ? (p.id === 'all' ? 'background:var(--primary);border-color:var(--primary);color:var(--primary-fg);' : `background:${p.softBg};border-color:${p.color};color:${p.color};`)
             : '';
           return `<button type="button" data-recent-cat="${p.id}" class="filter-pill" style="${style}">${p.label}</button>`;
         }).join('');
         pillsEl.querySelectorAll('[data-recent-cat]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.selectedCategory = btn.dataset.recentCat;
-            renderOverview();
-          });
+          btn.addEventListener('click', () => { state.selectedCategory = btn.dataset.recentCat; renderOverview(); });
         });
 
         let filtered = [...scoped].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
         if (state.selectedCategory !== 'all') filtered = filtered.filter(e => e.category === state.selectedCategory);
-        const pName = state.periodFilter === 'day' ? 'ယနေ့' : (isCur ? 'ဒီလ' : MM_MONTHS[state.viewMonth]);
-        document.getElementById('recent-list-title').textContent = `${pName} မှတ်တမ်းများ`;
+        document.getElementById('recent-list-title').textContent = `${state.periodFilter === 'day' ? 'ယနေ့' : (isCur ? 'ဒီလ' : MM_MONTHS[state.viewMonth])} မှတ်တမ်းများ`;
 
         const recentEl = document.getElementById('recent-list');
         const slice = filtered.slice(0, 6);
         recentEl.innerHTML = slice.length === 0
-          ? `<div class="text-xs text-muted" style="text-align:center;padding:22px 0">မှတ်တမ်း မရှိသေးပါ</div>`
+          ? `<div class="text-xs text-muted" style="text-align:center;padding:18px 0">မှတ်တမ်း မရှိသေးပါ</div>`
           : slice.map(item => renderCompactRow(item, tripNoMap)).join('');
         bindRowActions(recentEl);
       }
@@ -1812,7 +1711,7 @@
 
         const listEl = document.getElementById('grocery-trip-list');
         if (trips.length === 0) {
-          listEl.innerHTML = `<div class="stat-box text-xs text-muted" style="text-align:center;padding:22px">ဒီလ ဈေးဝယ်မှတ်တမ်း မရှိသေးပါ</div>`;
+          listEl.innerHTML = `<div class="stat-box text-xs text-muted" style="justify-content:center;padding:22px">ဒီလ ဈေးဝယ်မှတ်တမ်း မရှိသေးပါ</div>`;
         } else {
           const maxTrip = Math.max(1, ...trips.map(t => Number(t.amount) || 0));
           listEl.innerHTML = trips.map((t, idx) => {
@@ -1829,9 +1728,7 @@
                   </div>
                   <span class="amount-md tabular">${formatRM(t.amount)}</span>
                 </div>
-                <div class="progress-track" style="height:6px;border:none">
-                  <div class="progress-fill" style="width:${pct.toFixed(1)}%;background:#f59e0b"></div>
-                </div>
+                <div class="progress-track" style="height:6px"><div class="progress-fill" style="width:${pct.toFixed(1)}%;background:#f59e0b"></div></div>
               </div>`;
           }).join('');
           bindRowActions(listEl);
@@ -1843,34 +1740,71 @@
           const { year, monthIndex } = shiftMonth(state.viewYear, state.viewMonth, -i);
           const mt = getMonthGroceryTrips(year, monthIndex);
           const sum = totalAmount(mt);
-          rows.push({
-            year, monthIndex,
-            days: getDaysInMonth(year, monthIndex),
-            count: mt.length,
-            total: sum,
-            avg: mt.length > 0 ? roundMoney(sum / mt.length) : 0,
-            selected: i === 0
-          });
+          rows.push({ year, monthIndex, days: getDaysInMonth(year, monthIndex), count: mt.length, total: sum, avg: mt.length > 0 ? roundMoney(sum / mt.length) : 0, selected: i === 0 });
         }
         tableEl.innerHTML = rows.map(r => `
           <button type="button" data-jump-month="${r.year}-${r.monthIndex}" class="list-item" style="width:100%;text-align:left;${r.selected ? 'background:var(--food-soft);border-color:var(--food);' : ''}">
             <div class="min-w-0">
               <p class="text-sm font-semibold" style="margin:0">${formatMonthLabel(r.year, r.monthIndex)} <span class="text-xs text-muted" style="font-weight:400">(${r.days} ရက်)</span></p>
-              <p class="text-xs text-muted tabular" style="margin:0">တစ်ခေါက် ပျမ်းမျှ ${formatRM(r.avg)}</p>
+              <p class="text-xs text-muted tabular" style="margin:0">ပျမ်းမျှ ${formatRM(r.avg)}</p>
             </div>
-            <div class="flex-center" style="gap:10px;flex-shrink:0">
+            <div class="flex-center" style="gap:8px;flex-shrink:0">
               <span class="pill tabular" style="background:var(--food-soft);color:var(--food);">${r.count} ခေါက်</span>
-              <span class="text-sm font-bold tabular" style="min-width:80px;text-align:right">${formatRM(r.total)}</span>
+              <span class="text-sm font-bold tabular" style="min-width:78px;text-align:right">${formatRM(r.total)}</span>
             </div>
           </button>`).join('');
         tableEl.querySelectorAll('[data-jump-month]').forEach(btn => {
           btn.addEventListener('click', () => {
             const [y, m] = btn.dataset.jumpMonth.split('-').map(Number);
-            state.viewYear = y;
-            state.viewMonth = m;
-            renderAll();
+            state.viewYear = y; state.viewMonth = m; renderAll();
           });
         });
+      }
+
+      function renderDonutChart(totals, grand) {
+        const el = document.getElementById('donut-chart-area');
+        const r = 64, cx = 85, cy = 85, circ = 2 * Math.PI * r;
+        let offset = 0;
+
+        const segments = grand > 0
+          ? CATEGORIES.map(cat => {
+              const val = totals[cat.id] || 0;
+              if (val <= 0) return '';
+              const len = (val / grand) * circ;
+              const seg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${cat.color}" stroke-width="22" stroke-dasharray="${len.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" style="transition:all 0.45s ease"><title>${cat.label}: ${formatRM(val)} (${formatPct(val, grand)})</title></circle>`;
+              offset += len;
+              return seg;
+            }).join('')
+          : `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--track)" stroke-width="22" />`;
+
+        const legend = CATEGORIES.map(cat => {
+          const val = totals[cat.id] || 0;
+          const sub = cat.id === 'other' && val > 0 ? ` • ≈ ${formatKs(val)}` : '';
+          return `
+            <div class="list-item" style="padding:8px 10px">
+              <div class="flex-center min-w-0" style="gap:8px">
+                <span style="width:11px;height:11px;border-radius:4px;background:${cat.color};flex-shrink:0"></span>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold truncate">${cat.label}</div>
+                  <div class="text-xs text-muted tabular">${formatPct(val, grand)}${sub}</div>
+                </div>
+              </div>
+              <span class="text-sm font-bold tabular">${formatRM(val)}</span>
+            </div>`;
+        }).join('');
+
+        el.innerHTML = `
+          <div class="donut-wrap">
+            <svg viewBox="0 0 170 170" style="width:170px;height:170px;transform:rotate(-90deg)">
+              <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--track)" stroke-width="22" />
+              ${segments}
+            </svg>
+            <div class="donut-center">
+              <span class="text-xs text-muted">စုစုပေါင်း</span>
+              <span class="text-sm font-bold tabular" style="margin-top:2px">${formatRM(grand, { compact: grand >= 1000 })}</span>
+            </div>
+          </div>
+          <div class="donut-legend">${legend}</div>`;
       }
 
       function renderCategoryBarChart(containerId, totals, compact) {
@@ -1878,13 +1812,11 @@
         if (!el) return;
         const maxVal = Math.max(10, ...CATEGORIES.map(c => totals[c.id] || 0));
         const grand = CATEGORIES.reduce((s, c) => s + (totals[c.id] || 0), 0);
-        const h = compact ? 112 : 152;
+        const h = compact ? 112 : 150;
         el.innerHTML = `<div class="bar-chart">${CATEGORIES.map(cat => {
           const val = roundMoney(totals[cat.id] || 0);
           const pct = val > 0 ? Math.max(7, (val / maxVal) * 100) : 0;
-          const lbl = compact
-            ? (val === 0 ? '0' : (val % 1 === 0 ? val.toLocaleString('en-MY', { maximumFractionDigits: 0 }) : val.toFixed(2)))
-            : formatRM(val);
+          const lbl = compact ? (val === 0 ? '0' : (val % 1 === 0 ? val.toLocaleString('en-MY', { maximumFractionDigits: 0 }) : val.toFixed(2))) : formatRM(val);
           return `
             <div class="bar-col" title="${cat.label}: ${formatRM(val)} (${formatPct(val, grand)})">
               <span class="text-xs font-semibold tabular truncate" style="max-width:100%">${lbl}</span>
@@ -1903,44 +1835,29 @@
         const months = [];
         for (let i = 5; i >= 0; i--) {
           const { year, monthIndex } = shiftMonth(state.viewYear, state.viewMonth, -i);
-          const total = totalAmount(getMonthExpenses(year, monthIndex));
-          months.push({
-            label: MM_MONTHS_SHORT[monthIndex],
-            fullLabel: formatMonthLabel(year, monthIndex),
-            total,
-            budget: getMonthBudget(toMonthStr(year, monthIndex)),
-            isCurrent: i === 0
-          });
+          months.push({ label: MM_MONTHS_SHORT[monthIndex], full: formatMonthLabel(year, monthIndex), total: totalAmount(getMonthExpenses(year, monthIndex)), budget: getMonthBudget(toMonthStr(year, monthIndex)), isCur: i === 0 });
         }
         const maxVal = Math.max(activeBudget * 1.15, ...months.map(m => m.total), 100);
         const svgW = 600, svgH = 220, padL = 62, padR = 18, padT = 24, padB = 36;
         const chartW = svgW - padL - padR, chartH = svgH - padT - padB;
         const yFor = v => padT + chartH - (v / maxVal) * chartH;
-
         const ticks = [0, 0.25, 0.5, 0.75, 1].map(t => {
           const v = Math.round(maxVal * t), y = yFor(v);
           return `<line x1="${padL}" y1="${y}" x2="${svgW - padR}" y2="${y}" stroke="var(--border)" stroke-width="1" stroke-dasharray="${t === 0 ? '' : '3 3'}" opacity="0.65"/>
             <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted)" font-size="12">${v.toLocaleString('en-MY')}</text>`;
         }).join('');
-
-        const bY = yFor(activeBudget);
-        const step = chartW / months.length, barW = Math.min(46, step * 0.56);
+        const bY = yFor(activeBudget), step = chartW / months.length, barW = Math.min(46, step * 0.56);
         const bars = months.map((m, i) => {
           const x = padL + i * step + (step - barW) / 2, y = yFor(m.total), bh = Math.max(0, padT + chartH - y);
-          const isOver = m.total > m.budget;
-          const fill = isOver ? '#ef4444' : m.isCurrent ? '#3b82f6' : 'rgba(59,130,246,0.55)';
-          const sVal = m.total > 0 ? Math.round(m.total).toLocaleString('en-MY') : '0';
-          return `<g><title>${m.fullLabel}: ${formatRM(m.total)}</title>
+          const fill = m.total > m.budget ? '#ef4444' : m.isCur ? '#3b82f6' : 'rgba(59,130,246,0.55)';
+          return `<g><title>${m.full}: ${formatRM(m.total)}</title>
             <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="6" fill="${fill}"/>
-            <text x="${x + barW / 2}" y="${Math.max(14, y - 6)}" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="${m.isCurrent ? '700' : '500'}">${sVal}</text>
-            <text x="${x + barW / 2}" y="${svgH - 12}" text-anchor="middle" fill="${m.isCurrent ? 'var(--fg)' : 'var(--muted)'}" font-size="12" font-weight="${m.isCurrent ? '700' : '400'}">${m.label}</text></g>`;
+            <text x="${x + barW / 2}" y="${Math.max(14, y - 6)}" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="${m.isCur ? '700' : '500'}">${Math.round(m.total).toLocaleString('en-MY')}</text>
+            <text x="${x + barW / 2}" y="${svgH - 12}" text-anchor="middle" fill="${m.isCur ? 'var(--fg)' : 'var(--muted)'}" font-size="12" font-weight="${m.isCur ? '700' : '400'}">${m.label}</text></g>`;
         }).join('');
-
-        container.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" class="chart-svg" role="img" aria-label="လစဉ် အသုံးစရိတ် နှိုင်းယှဉ်ချက်">
-          ${ticks}${bars}
+        container.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" class="chart-svg">${ticks}${bars}
           <line x1="${padL}" y1="${bY}" x2="${svgW - padR}" y2="${bY}" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="6 4"/>
-          <text x="${svgW - padR}" y="${Math.max(13, bY - 5)}" text-anchor="end" fill="#ef4444" font-size="12" font-weight="600">${formatRM(activeBudget, { compact: true })}</text>
-        </svg>`;
+          <text x="${svgW - padR}" y="${Math.max(13, bY - 5)}" text-anchor="end" fill="#ef4444" font-size="12" font-weight="600">${formatRM(activeBudget, { compact: true })}</text></svg>`;
       }
 
       function renderGroceryTrendSvg() {
@@ -1949,66 +1866,46 @@
         for (let i = 5; i >= 0; i--) {
           const { year, monthIndex } = shiftMonth(state.viewYear, state.viewMonth, -i);
           const mt = getMonthGroceryTrips(year, monthIndex);
-          months.push({ label: MM_MONTHS_SHORT[monthIndex], full: formatMonthLabel(year, monthIndex), count: mt.length, total: totalAmount(mt), isCurrent: i === 0 });
+          months.push({ label: MM_MONTHS_SHORT[monthIndex], full: formatMonthLabel(year, monthIndex), count: mt.length, total: totalAmount(mt), isCur: i === 0 });
         }
         const maxC = Math.max(6, ...months.map(m => m.count));
         const svgW = 600, svgH = 190, padL = 40, padR = 18, padT = 26, padB = 34;
         const chartW = svgW - padL - padR, chartH = svgH - padT - padB;
         const yFor = v => padT + chartH - (v / maxC) * chartH;
         const step = chartW / months.length, barW = Math.min(44, step * 0.54);
-
         const grid = [0, Math.round(maxC / 2), maxC].map(v => {
           const y = yFor(v);
           return `<line x1="${padL}" y1="${y}" x2="${svgW - padR}" y2="${y}" stroke="var(--border)" stroke-width="1" stroke-dasharray="${v === 0 ? '' : '3 3'}" opacity="0.65"/>
             <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted)" font-size="12">${v}</text>`;
         }).join('');
-
         const bars = months.map((m, i) => {
           const x = padL + i * step + (step - barW) / 2, y = yFor(m.count), bh = Math.max(0, padT + chartH - y);
           return `<g><title>${m.full}: ${m.count} ခေါက် (${formatRM(m.total)})</title>
-            <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="6" fill="${m.isCurrent ? '#f59e0b' : 'rgba(245,158,11,0.55)'}"/>
+            <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="6" fill="${m.isCur ? '#f59e0b' : 'rgba(245,158,11,0.55)'}"/>
             <text x="${x + barW / 2}" y="${Math.max(14, y - 6)}" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="700">${m.count} ခေါက်</text>
-            <text x="${x + barW / 2}" y="${svgH - 12}" text-anchor="middle" fill="${m.isCurrent ? 'var(--fg)' : 'var(--muted)'}" font-size="12" font-weight="${m.isCurrent ? '700' : '400'}">${m.label}</text></g>`;
+            <text x="${x + barW / 2}" y="${svgH - 12}" text-anchor="middle" fill="${m.isCur ? 'var(--fg)' : 'var(--muted)'}" font-size="12" font-weight="${m.isCur ? '700' : '400'}">${m.label}</text></g>`;
         }).join('');
-
-        container.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" class="chart-svg" role="img" aria-label="လအလိုက် ဈေးဝယ် အခေါက်ရေ">${grid}${bars}</svg>`;
+        container.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" class="chart-svg">${grid}${bars}</svg>`;
       }
 
       function renderChartsTab() {
         const items = state.chartScope === 'day' ? getDayExpenses(todayStr) : getMonthExpenses(state.viewYear, state.viewMonth);
         const totals = sumByCategory(items);
         const grand = totalAmount(items);
-        document.querySelectorAll('.chart-scope-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.chartScope === state.chartScope);
-        });
+        document.querySelectorAll('.chart-scope-btn').forEach(b => b.classList.toggle('active', b.dataset.chartScope === state.chartScope));
         document.getElementById('chart-cat-subtitle').textContent = state.chartScope === 'day'
           ? `ယနေ့ စုစုပေါင်း ${formatRM(grand)}`
           : `${formatMonthLabel(state.viewYear, state.viewMonth)} စုစုပေါင်း ${formatRM(grand)}`;
-
+        renderDonutChart(totals, grand);
         renderCategoryBarChart('full-category-chart', totals, false);
-        document.getElementById('chart-breakdown-list').innerHTML = CATEGORIES.map(cat => {
-          const val = totals[cat.id] || 0;
-          const p = grand > 0 ? (val / grand) * 100 : 0;
-          return `
-            <div class="list-item">
-              <div class="flex-center min-w-0">
-                <div class="icon-box icon-box-sm" style="background:${cat.softBg};color:${cat.color};">${cat.icon.replace('width="20" height="20"', 'width="16" height="16"')}</div>
-                <div class="min-w-0">
-                  <p class="text-xs font-semibold truncate" style="margin:0">${cat.label}</p>
-                  <p class="text-xs text-muted tabular" style="margin:0">${p.toFixed(1)}%</p>
-                </div>
-              </div>
-              <span class="text-sm font-bold tabular">${formatRM(val)}</span>
-            </div>`;
-        }).join('');
-
         renderMonthlyTrendSvg();
         renderGroceryTrendSvg();
       }
 
       function renderCompactRow(item, tripNoMap) {
         const cat = CAT_MAP[item.category] || CAT_MAP.other;
-        const tripTag = (item.category === 'food' && tripNoMap.has(item.id)) ? ` • ${tripNoMap.get(item.id)} ခေါက်မြောက်` : '';
+        const tripTag = (item.category === 'food' && tripNoMap.has(item.id)) ? ` • ${tripNoMap.get(item.id)} ခေါက်` : '';
+        const mmkSub = item.category === 'other' ? `<span class="text-xs text-muted tabular">≈ ${formatKs(item.amount)}</span>` : '';
         return `
           <div data-edit-id="${escapeHtml(item.id)}" role="button" tabindex="0" class="list-item">
             <div class="flex-center min-w-0" style="flex:1">
@@ -2018,26 +1915,20 @@
                 <p class="text-xs text-muted truncate" style="margin:0">${cat.label}${tripTag} • ${formatDisplayDate(item.date)}</p>
               </div>
             </div>
-            <span class="text-sm font-bold tabular">${formatRM(item.amount)}</span>
+            <div style="text-align:right;flex-shrink:0">
+              <div class="text-sm font-bold tabular">${formatRM(item.amount)}</div>
+              ${mmkSub}
+            </div>
           </div>`;
       }
 
       function getFilteredRecords() {
         let items = [...state.expenses];
-        if (state.recordPeriod === 'month') {
-          const mk = getCurrentViewMonthKey();
-          items = items.filter(e => e.date.startsWith(mk));
-        } else if (state.recordPeriod === 'day') {
-          items = items.filter(e => e.date === todayStr);
-        }
+        if (state.recordPeriod === 'month') items = items.filter(e => e.date.startsWith(getCurrentViewMonthKey()));
+        else if (state.recordPeriod === 'day') items = items.filter(e => e.date === todayStr);
         if (state.recordCategory !== 'all') items = items.filter(e => e.category === state.recordCategory);
         const q = state.searchQuery.trim().toLowerCase();
-        if (q) {
-          items = items.filter(e => {
-            const lbl = (CAT_MAP[e.category]?.label || '').toLowerCase();
-            return (e.note || '').toLowerCase().includes(q) || lbl.includes(q) || e.date.includes(q);
-          });
-        }
+        if (q) items = items.filter(e => (e.note || '').toLowerCase().includes(q) || (CAT_MAP[e.category]?.label || '').toLowerCase().includes(q) || e.date.includes(q));
         return items.sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
       }
 
@@ -2048,47 +1939,33 @@
 
         const listEl = document.getElementById('records-list');
         if (items.length === 0) {
-          listEl.innerHTML = `<div class="card" style="text-align:center;padding:28px">
-            <p class="text-sm text-muted" style="margin:0 0 8px">ကိုက်ညီသော မှတ်တမ်း မရှိပါ</p>
-            <button type="button" id="btn-empty-add" class="btn-link">+ အသုံးစရိတ် အသစ်ထည့်မည်</button></div>`;
+          listEl.innerHTML = `<div class="card" style="text-align:center;padding:28px"><p class="text-sm text-muted" style="margin:0 0 8px">မှတ်တမ်း မရှိသေးပါ</p><button type="button" id="btn-empty-add" class="btn-link">+ အသုံးစရိတ် အသစ်ထည့်မည်</button></div>`;
           const eb = document.getElementById('btn-empty-add');
           if (eb) eb.addEventListener('click', () => openExpenseModal());
           return;
         }
 
         const groups = new Map();
-        items.forEach(item => {
-          if (!groups.has(item.date)) groups.set(item.date, []);
-          groups.get(item.date).push(item);
-        });
-
+        items.forEach(i => { if (!groups.has(i.date)) groups.set(i.date, []); groups.get(i.date).push(i); });
         listEl.innerHTML = Array.from(groups.entries()).map(([date, gItems]) => `
           <div class="record-group">
-            <div class="record-group-head">
-              <span>${formatDisplayDate(date, true)}</span>
-              <span class="text-muted tabular">${formatRM(totalAmount(gItems))}</span>
-            </div>
+            <div class="record-group-head"><span>${formatDisplayDate(date, true)}</span><span class="text-muted tabular">${formatRM(totalAmount(gItems))}</span></div>
             ${gItems.map(item => {
               const cat = CAT_MAP[item.category] || CAT_MAP.other;
-              const badge = (item.category === 'food' && tripNoMap.has(item.id))
-                ? `<span class="pill" style="background:var(--food-soft);color:var(--food);margin-left:4px">${tripNoMap.get(item.id)} ခေါက်</span>` : '';
+              const badge = (item.category === 'food' && tripNoMap.has(item.id)) ? `<span class="pill" style="background:var(--food-soft);color:var(--food);margin-left:4px">${tripNoMap.get(item.id)} ခေါက်</span>` : '';
+              const mmkSub = item.category === 'other' ? `<div class="text-xs text-muted tabular" style="text-align:right">≈ ${formatKs(item.amount)}</div>` : '';
               return `
                 <div class="record-row">
                   <div data-edit-id="${escapeHtml(item.id)}" role="button" tabindex="0" class="flex-center min-w-0" style="flex:1;cursor:pointer">
                     <div class="icon-box" style="background:${cat.softBg};color:${cat.color};">${cat.icon.replace('width="20" height="20"', 'width="17" height="17"')}</div>
                     <div class="min-w-0">
                       <p class="text-sm font-semibold truncate" style="margin:0">${escapeHtml(item.note)}</p>
-                      <div style="margin-top:2px">
-                        <span class="pill" style="background:${cat.softBg};color:${cat.color};">${cat.label}</span>${badge}
-                      </div>
+                      <div style="margin-top:2px"><span class="pill" style="background:${cat.softBg};color:${cat.color};">${cat.label}</span>${badge}</div>
                     </div>
                   </div>
                   <div class="flex-center" style="gap:6px;flex-shrink:0">
-                    <span class="text-sm font-bold tabular" style="margin-right:2px">${formatRM(item.amount)}</span>
-                    <button type="button" data-edit-id="${escapeHtml(item.id)}" class="mini-act" title="ပြင်ဆင်ရန်" aria-label="ပြင်ဆင်ရန်">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                    </button>
-                    <button type="button" data-delete-id="${escapeHtml(item.id)}" class="mini-act mini-act-del" title="ဖျက်ရန်" aria-label="ဖျက်ရန်">
+                    <div><div class="text-sm font-bold tabular" style="text-align:right">${formatRM(item.amount)}</div>${mmkSub}</div>
+                    <button type="button" data-delete-id="${escapeHtml(item.id)}" class="mini-act mini-act-del" aria-label="ဖျက်ရန်">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
                     </button>
                   </div>
@@ -2106,10 +1983,7 @@
           });
         });
         root.querySelectorAll('[data-delete-id]').forEach(btn => {
-          btn.addEventListener('click', e => {
-            e.stopPropagation();
-            confirmDeleteExpense(btn.dataset.deleteId);
-          });
+          btn.addEventListener('click', e => { e.stopPropagation(); confirmDeleteExpense(btn.dataset.deleteId); });
         });
       }
 
@@ -2125,6 +1999,17 @@
         });
       }
 
+      function updateFormMmkPreview() {
+        const el = document.getElementById('form-mmk-preview');
+        const amt = Number(document.getElementById('form-amount').value);
+        if (state.formCategory === 'other' && amt > 0) {
+          el.textContent = `≈ ${formatKs(amt)} (1 RM = ${state.settings.fxRate.toLocaleString('en-US')} Ks)`;
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      }
+
       function updateGroceryHint() {
         const el = document.getElementById('grocery-trip-hint');
         const isEdit = Boolean(document.getElementById('form-id').value);
@@ -2132,8 +2017,7 @@
           const dv = document.getElementById('form-date').value || todayStr;
           const [y, m] = dv.split('-').map(Number);
           const count = (y && m) ? getMonthGroceryTrips(y, m - 1).length : 0;
-          const lbl = (y && m) ? MM_MONTHS[m - 1] : MM_MONTHS[state.viewMonth];
-          el.textContent = `${lbl} အတွက် ${count + 1} ခေါက်မြောက် ဈေးဝယ်အဖြစ် မှတ်တမ်းတင်ပါမည်`;
+          el.textContent = `${(y && m) ? MM_MONTHS[m - 1] : MM_MONTHS[state.viewMonth]} အတွက် ${count + 1} ခေါက်မြောက် ဈေးဝယ်`;
           el.classList.remove('hidden');
         } else {
           el.classList.add('hidden');
@@ -2146,33 +2030,25 @@
         const el = document.getElementById('form-category-picker');
         el.innerHTML = CATEGORIES.map(cat => {
           const active = state.formCategory === cat.id;
-          return `
-            <button type="button" data-pick-cat="${cat.id}" class="btn" style="justify-content:flex-start;padding:10px 12px;${active ? `background:${cat.softBg};border-color:${cat.color};color:${cat.color};` : 'background:var(--card-elevated);'}">
-              ${cat.icon.replace('width="20" height="20"', 'width="16" height="16"')}
-              <span>${cat.label}</span>
-            </button>`;
+          return `<button type="button" data-pick-cat="${cat.id}" class="btn" style="justify-content:flex-start;padding:10px 12px;${active ? `background:${cat.softBg};border-color:${cat.color};color:${cat.color};` : 'background:var(--card-elevated);'}">
+            ${cat.icon.replace('width="20" height="20"', 'width="16" height="16"')}<span>${cat.label}</span></button>`;
         }).join('');
         el.querySelectorAll('[data-pick-cat]').forEach(btn => {
           btn.addEventListener('click', () => {
             state.formCategory = btn.dataset.pickCat;
             renderFormCategoryPicker();
-            if (!document.getElementById('form-id').value) {
-              document.getElementById('modal-title').textContent = `${CAT_MAP[state.formCategory].label} ထည့်မည်`;
-            }
+            if (!document.getElementById('form-id').value) document.getElementById('modal-title').textContent = `${CAT_MAP[state.formCategory].label} ထည့်မည်`;
           });
         });
-
         const chips = document.getElementById('quick-note-chips');
         chips.innerHTML = catObj.quickNotes.map(n => `<button type="button" data-quick-note="${escapeHtml(n)}" class="chip chip-muted">${escapeHtml(n)}</button>`).join('');
-        chips.querySelectorAll('[data-quick-note]').forEach(btn => {
-          btn.addEventListener('click', () => { document.getElementById('form-note').value = btn.dataset.quickNote; });
-        });
+        chips.querySelectorAll('[data-quick-note]').forEach(b => b.addEventListener('click', () => { document.getElementById('form-note').value = b.dataset.quickNote; }));
         updateGroceryHint();
+        updateFormMmkPreview();
       }
 
       function openExpenseModal(editItem = null, preCat = null) {
-        const err = document.getElementById('form-error');
-        err.classList.add('hidden');
+        document.getElementById('form-error').classList.add('hidden');
         const delBtn = document.getElementById('form-delete-btn');
         if (editItem) {
           document.getElementById('modal-title').textContent = 'အသုံးစရိတ် ပြင်ဆင်မည်';
@@ -2208,163 +2084,186 @@
         document.getElementById('budget-modal').classList.remove('hidden');
       }
 
+      function openFxModal() {
+        const rate = state.settings.fxRate || 1000;
+        const mParent = sumByCategory(getMonthExpenses(state.viewYear, state.viewMonth)).other || 0;
+        document.getElementById('fx-rate-input').value = rate;
+        document.getElementById('fx-rm-input').value = mParent > 0 ? mParent.toFixed(2) : 500;
+        document.getElementById('fx-mmk-input').value = Math.round((mParent > 0 ? mParent : 500) * rate);
+        document.getElementById('fx-month-parent-total').textContent = `${formatRM(mParent)} (≈ ${formatKs(mParent)})`;
+        document.getElementById('fx-modal').classList.remove('hidden');
+      }
+
       function openConfirmModal(title, msg, onOk) {
         document.getElementById('confirm-title').textContent = title;
         document.getElementById('confirm-message').textContent = msg;
         state.confirmAction = onOk;
         document.getElementById('confirm-modal').classList.remove('hidden');
       }
-
       function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-
       function downloadFile(content, fileName, mime) {
         const blob = new Blob([content], { type: mime });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url;
-        a.download = fileName;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+        a.href = url; a.download = fileName;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function copyMonthlySummary() {
+        const mk = getCurrentViewMonthKey();
+        const items = getMonthExpenses(state.viewYear, state.viewMonth);
+        const totals = sumByCategory(items);
+        const mTotal = totalAmount(items);
+        const income = getMonthIncome(mk);
+        const net = roundMoney(income - mTotal);
+        const gCount = getMonthGroceryTrips(state.viewYear, state.viewMonth).length;
+        const gAvg = gCount > 0 ? roundMoney(totals.food / gCount) : 0;
+
+        const text = [
+          `📅 ${formatMonthLabel(state.viewYear, state.viewMonth)} အသုံးစရိတ်`,
+          `💰 ဝင်ငွေ: ${formatRM(income)}`,
+          `💸 အသုံးစရိတ်: ${formatRM(mTotal)}`,
+          `${net >= 0 ? '✅ လက်ကျန်' : '⚠️ လိုငွေ'}: ${formatRM(Math.abs(net))}`,
+          `──────────`,
+          `🛒 ဈေးဝယ် (${gCount} ခေါက်): ${formatRM(totals.food)}${gCount > 0 ? ` (ပျမ်းမျှ ${formatRM(gAvg)})` : ''}`,
+          `🚌 သွားလာ: ${formatRM(totals.transport)}`,
+          `🏠 အိမ်လခ: ${formatRM(totals.rent)}`,
+          `❤️ မိဘပို့ငွေ: ${formatRM(totals.other)}${totals.other > 0 ? ` (≈ ${formatKs(totals.other)})` : ''}`
+        ].join('\n');
+
+        document.getElementById('text-modal-title').textContent = 'လစဉ် အကျဉ်းချုပ်';
+        document.getElementById('csv-modal-desc').textContent = 'Messenger / Telegram / Viber / Notes ထဲ ပို့ဖို့ Copy ကူးယူနိုင်ပါတယ်။';
+        document.getElementById('csv-textarea').value = text;
+        document.getElementById('csv-modal').classList.remove('hidden');
+        navigator.clipboard?.writeText(text).then(() => showToast('လစဉ်အကျဉ်းချုပ် Copy ကူးပြီးပါပြီ!')).catch(() => {});
       }
 
       function exportCsv() {
         const items = state.tab === 'records' ? getFilteredRecords() : [...state.expenses].sort((a, b) => b.date.localeCompare(a.date));
         const tripNoMap = buildTripNumberMap();
-        const header = ['Date', 'Category', 'Category_MM', 'Grocery_Trip_No', 'Note', 'Amount_RM'];
+        const header = ['Date', 'Category', 'Category_MM', 'Grocery_Trip_No', 'Note', 'Amount_RM', 'Est_MMK'];
         const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
         const rows = items.map(e => {
           const cat = CAT_MAP[e.category] || CAT_MAP.other;
           const tn = (e.category === 'food' && tripNoMap.has(e.id)) ? tripNoMap.get(e.id) : '';
-          return [e.date, e.category, cat.label, tn, e.note, roundMoney(e.amount).toFixed(2)].map(esc).join(',');
+          const mmk = e.category === 'other' ? Math.round(e.amount * (state.settings.fxRate || 1000)) : '';
+          return [e.date, e.category, cat.label, tn, e.note, roundMoney(e.amount).toFixed(2), mmk].map(esc).join(',');
         });
         const csvText = '\uFEFF' + [header.join(','), ...rows].join('\r\n');
         const fileName = `expenses-RM-${getCurrentViewMonthKey()}.csv`;
         try { downloadFile(csvText, fileName, 'text/csv;charset=utf-8;'); } catch (e) {}
+        document.getElementById('text-modal-title').textContent = 'CSV ဖိုင် ထုတ်ယူပြီးပါပြီ';
         document.getElementById('csv-textarea').value = csvText.replace(/^\uFEFF/, '');
-        document.getElementById('csv-modal-desc').textContent = `${items.length} ကြိမ်ပါဝင်သော "${fileName}" ထုတ်ယူပြီးပါပြီ။ Download မကျပါက အောက်ပါစာသားကို Copy ကူးနိုင်ပါသည်။`;
+        document.getElementById('csv-modal-desc').textContent = `${items.length} ကြိမ်ပါဝင်သော "${fileName}" ထုတ်ယူပြီးပါပြီ။`;
         document.getElementById('csv-modal').classList.remove('hidden');
         showToast('CSV ဖိုင် ထုတ်ယူပြီးပါပြီ');
       }
 
       function backupJson() {
-        const payload = {
-          app: 'malaysia-expense-pwa',
-          version: 3,
-          exportedAt: new Date().toISOString(),
-          currency: 'RM',
-          expenses: state.expenses,
-          settings: state.settings
-        };
-        const fileName = `expense-backup-RM-${todayStr}.json`;
-        try {
-          downloadFile(JSON.stringify(payload, null, 2), fileName, 'application/json');
-          showToast(`Backup သိမ်းပြီးပါပြီ (${fileName})`);
-        } catch (e) {
-          showToast('Backup သိမ်းရာတွင် အမှားရှိပါသည်');
-        }
+        const payload = { app: 'malaysia-expense-pwa', version: 3, exportedAt: new Date().toISOString(), currency: 'RM', expenses: state.expenses, settings: state.settings };
+        const fn = `expense-backup-RM-${todayStr}.json`;
+        try { downloadFile(JSON.stringify(payload, null, 2), fn, 'application/json'); showToast(`Backup သိမ်းပြီးပါပြီ (${fn})`); }
+        catch (e) { showToast('Backup သိမ်းရာတွင် အမှားရှိပါသည်'); }
       }
 
       function handleRestoreFile(file) {
         if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
+        const r = new FileReader();
+        r.onload = () => {
           try {
-            const parsed = JSON.parse(String(reader.result || '{}'));
-            if (!parsed || !Array.isArray(parsed.expenses)) {
-              showToast('Backup ဖိုင်ပုံစံ မမှန်ပါ');
-              return;
-            }
-            const validExpenses = parsed.expenses.filter(x => x && typeof x.date === 'string' && Number(x.amount) > 0);
-            openConfirmModal(
-              'Backup ပြန်ထည့်မလား?',
-              `မှတ်တမ်း ${validExpenses.length} ခုကို လက်ရှိဒေတာနေရာတွင် ပြန်ထည့်ပါမည်။`,
-              () => {
-                state.expenses = validExpenses;
-                saveExpenses(state.expenses);
-                if (parsed.settings && typeof parsed.settings === 'object') {
-                  state.settings = {
-                    defaultBudget: Number(parsed.settings.defaultBudget) > 0 ? roundMoney(parsed.settings.defaultBudget) : 2000,
-                    defaultIncome: Number(parsed.settings.defaultIncome) >= 0 ? roundMoney(parsed.settings.defaultIncome) : 2500,
-                    monthly: parsed.settings.monthly && typeof parsed.settings.monthly === 'object' ? parsed.settings.monthly : {}
-                  };
-                  saveSettings(state.settings);
-                }
-                renderAll();
-                showToast(`Backup မှတ်တမ်း ${validExpenses.length} ခု ပြန်ထည့်ပြီးပါပြီ`);
+            const p = JSON.parse(String(r.result || '{}'));
+            if (!p || !Array.isArray(p.expenses)) { showToast('Backup ဖိုင်ပုံစံ မမှန်ပါ'); return; }
+            const valid = p.expenses.filter(x => x && typeof x.date === 'string' && Number(x.amount) > 0);
+            openConfirmModal('Backup ပြန်ထည့်မလား?', `မှတ်တမ်း ${valid.length} ခုကို ပြန်ထည့်ပါမည်။`, () => {
+              state.expenses = valid;
+              saveExpenses(state.expenses);
+              if (p.settings && typeof p.settings === 'object') {
+                state.settings = {
+                  defaultBudget: Number(p.settings.defaultBudget) > 0 ? roundMoney(p.settings.defaultBudget) : 2000,
+                  defaultIncome: Number(p.settings.defaultIncome) >= 0 ? roundMoney(p.settings.defaultIncome) : 2500,
+                  fxRate: Number(p.settings.fxRate) > 0 ? Number(p.settings.fxRate) : 1000,
+                  monthly: p.settings.monthly && typeof p.settings.monthly === 'object' ? p.settings.monthly : {}
+                };
+                saveSettings(state.settings);
               }
-            );
-          } catch (err) {
-            showToast('Backup ဖိုင် ဖတ်၍မရပါ');
-          }
+              renderAll();
+              showToast(`Backup မှတ်တမ်း ${valid.length} ခု ပြန်ထည့်ပြီးပါပြီ`);
+            });
+          } catch (e) { showToast('Backup ဖိုင် ဖတ်၍မရပါ'); }
         };
-        reader.readAsText(file);
+        r.readAsText(file);
       }
 
-      function renderAll() {
-        renderTabs();
-        renderOverview();
-        renderGroceryTab();
-        renderChartsTab();
-        renderRecordsTab();
-      }
+      function renderAll() { renderTabs(); renderOverview(); renderGroceryTab(); renderChartsTab(); renderRecordsTab(); }
 
-      // Wire UI Events
-      document.getElementById('btn-theme').addEventListener('click', () => {
-        const cur = document.documentElement.getAttribute('data-theme');
-        applyTheme(cur === 'dark' ? 'light' : 'dark');
-      });
-
-      document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { state.tab = b.dataset.tab; renderAll(); }));
-      document.querySelectorAll('[data-goto-tab]').forEach(b => b.addEventListener('click', () => { state.tab = b.dataset.gotoTab; renderAll(); }));
-
-      document.getElementById('btn-prev-month').addEventListener('click', () => {
-        const n = shiftMonth(state.viewYear, state.viewMonth, -1);
-        state.viewYear = n.year; state.viewMonth = n.monthIndex; renderAll();
-      });
-      document.getElementById('btn-next-month').addEventListener('click', () => {
-        const n = shiftMonth(state.viewYear, state.viewMonth, 1);
-        state.viewYear = n.year; state.viewMonth = n.monthIndex; renderAll();
-      });
+      // Wire events
+      document.getElementById('btn-theme').addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+      document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { state.tab = b.dataset.tab; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+      document.querySelectorAll('[data-goto-tab]').forEach(b => b.addEventListener('click', () => { state.tab = b.dataset.gotoTab; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+      document.getElementById('btn-prev-month').addEventListener('click', () => { const n = shiftMonth(state.viewYear, state.viewMonth, -1); state.viewYear = n.year; state.viewMonth = n.monthIndex; renderAll(); });
+      document.getElementById('btn-next-month').addEventListener('click', () => { const n = shiftMonth(state.viewYear, state.viewMonth, 1); state.viewYear = n.year; state.viewMonth = n.monthIndex; renderAll(); });
       document.getElementById('card-period-daily').addEventListener('click', () => { state.periodFilter = 'day'; renderOverview(); });
       document.getElementById('card-period-monthly').addEventListener('click', () => { state.periodFilter = 'month'; renderOverview(); });
       document.querySelectorAll('.chart-scope-btn').forEach(b => b.addEventListener('click', () => { state.chartScope = b.dataset.chartScope; renderChartsTab(); }));
-
       document.getElementById('search-input').addEventListener('input', e => { state.searchQuery = e.target.value; renderRecordsTab(); });
       document.getElementById('filter-category-select').addEventListener('change', e => { state.recordCategory = e.target.value; renderRecordsTab(); });
       document.getElementById('filter-period-select').addEventListener('change', e => { state.recordPeriod = e.target.value; renderRecordsTab(); });
       document.getElementById('form-date').addEventListener('change', updateGroceryHint);
+      document.getElementById('form-amount').addEventListener('input', updateFormMmkPreview);
 
-      document.getElementById('btn-open-add').addEventListener('click', () => openExpenseModal());
+      document.getElementById('btn-open-add-desktop').addEventListener('click', () => openExpenseModal());
+      document.getElementById('btn-fab-add').addEventListener('click', () => openExpenseModal());
       document.getElementById('btn-ov-add-grocery').addEventListener('click', () => openExpenseModal(null, 'food'));
       document.getElementById('btn-grocery-add').addEventListener('click', () => openExpenseModal(null, 'food'));
       document.getElementById('btn-open-budget').addEventListener('click', openBudgetModal);
       document.getElementById('btn-hero-edit-money').addEventListener('click', openBudgetModal);
+      document.getElementById('btn-open-fx').addEventListener('click', openFxModal);
 
+      document.getElementById('btn-copy-summary').addEventListener('click', copyMonthlySummary);
       document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
       document.getElementById('btn-backup-json').addEventListener('click', backupJson);
       document.getElementById('btn-restore-json').addEventListener('click', () => document.getElementById('restore-file-input').click());
-      document.getElementById('restore-file-input').addEventListener('change', e => {
-        const f = e.target.files && e.target.files[0];
-        handleRestoreFile(f);
-        e.target.value = '';
+      document.getElementById('restore-file-input').addEventListener('change', e => { handleRestoreFile(e.target.files?.[0]); e.target.value = ''; });
+
+      // FX Converter sync
+      document.getElementById('fx-rm-input').addEventListener('input', e => {
+        const rate = Number(document.getElementById('fx-rate-input').value) || 1000;
+        document.getElementById('fx-mmk-input').value = e.target.value ? Math.round(Number(e.target.value) * rate) : '';
+      });
+      document.getElementById('fx-mmk-input').addEventListener('input', e => {
+        const rate = Number(document.getElementById('fx-rate-input').value) || 1000;
+        document.getElementById('fx-rm-input').value = e.target.value ? (Number(e.target.value) / rate).toFixed(2) : '';
+      });
+      document.getElementById('fx-rate-input').addEventListener('input', e => {
+        const rate = Number(e.target.value) || 1000;
+        const rm = Number(document.getElementById('fx-rm-input').value) || 0;
+        document.getElementById('fx-mmk-input').value = Math.round(rm * rate);
+      });
+      document.querySelectorAll('[data-quick-rate]').forEach(b => b.addEventListener('click', () => {
+        const r = Number(b.dataset.quickRate);
+        document.getElementById('fx-rate-input').value = r;
+        document.getElementById('fx-mmk-input').value = Math.round((Number(document.getElementById('fx-rm-input').value) || 0) * r);
+      }));
+      document.getElementById('btn-save-fx-rate').addEventListener('click', () => {
+        const r = Number(document.getElementById('fx-rate-input').value);
+        if (!Number.isFinite(r) || r <= 0) return;
+        state.settings.fxRate = r;
+        saveSettings(state.settings);
+        closeModal('fx-modal');
+        renderAll();
+        showToast(`ငွေလဲနှုန်း 1 RM = ${r.toLocaleString('en-US')} Ks သိမ်းပြီး`);
       });
 
       document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.closeModal)));
       document.querySelectorAll('[data-quick-amt]').forEach(b => b.addEventListener('click', () => {
         const inp = document.getElementById('form-amount');
         inp.value = roundMoney((Number(inp.value) || 0) + Number(b.dataset.quickAmt)).toFixed(2);
+        updateFormMmkPreview();
       }));
-      document.getElementById('btn-clear-amt').addEventListener('click', () => {
-        const inp = document.getElementById('form-amount'); inp.value = ''; inp.focus();
-      });
-      document.querySelectorAll('[data-quick-budget]').forEach(b => b.addEventListener('click', () => {
-        document.getElementById('budget-input').value = Number(b.dataset.quickBudget);
-      }));
-      document.querySelectorAll('[data-quick-income]').forEach(b => b.addEventListener('click', () => {
-        document.getElementById('income-input').value = Number(b.dataset.quickIncome);
-      }));
+      document.getElementById('btn-clear-amt').addEventListener('click', () => { const inp = document.getElementById('form-amount'); inp.value = ''; updateFormMmkPreview(); inp.focus(); });
+      document.querySelectorAll('[data-quick-budget]').forEach(b => b.addEventListener('click', () => { document.getElementById('budget-input').value = Number(b.dataset.quickBudget); }));
+      document.querySelectorAll('[data-quick-income]').forEach(b => b.addEventListener('click', () => { document.getElementById('income-input').value = Number(b.dataset.quickIncome); }));
 
       document.getElementById('expense-form').addEventListener('submit', e => {
         e.preventDefault();
@@ -2374,16 +2273,8 @@
         const note = rawNote || (state.formCategory === 'food' ? 'ဈေးဝယ်' : CAT_MAP[state.formCategory].label);
         const date = document.getElementById('form-date').value;
         const err = document.getElementById('form-error');
-        if (!Number.isFinite(amount) || amount <= 0) {
-          err.textContent = 'ပမာဏ (RM) ကို မှန်ကန်စွာ ထည့်ပါ။';
-          err.classList.remove('hidden');
-          return;
-        }
-        if (!date) {
-          err.textContent = 'ရက်စွဲ ရွေးချယ်ပါ။';
-          err.classList.remove('hidden');
-          return;
-        }
+        if (!Number.isFinite(amount) || amount <= 0) { err.textContent = 'ပမာဏ (RM) ကို မှန်ကန်စွာ ထည့်ပါ။'; err.classList.remove('hidden'); return; }
+        if (!date) { err.textContent = 'ရက်စွဲ ရွေးချယ်ပါ။'; err.classList.remove('hidden'); return; }
         if (id) {
           state.expenses = state.expenses.map(item => item.id === id ? { ...item, amount, note, date, category: state.formCategory } : item);
           showToast('အသုံးစရိတ် ပြင်ဆင်ပြီးပါပြီ');
@@ -2391,11 +2282,7 @@
           state.expenses.push({ id: 'exp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), amount, note, date, category: state.formCategory });
           const [y, m] = date.split('-').map(Number);
           if (y && m) { state.viewYear = y; state.viewMonth = m - 1; }
-          if (state.formCategory === 'food' && y && m) {
-            showToast(`ဈေးဝယ် ${getMonthGroceryTrips(y, m - 1).length} ခေါက်မြောက် • ${formatRM(amount)} သိမ်းပြီး`);
-          } else {
-            showToast(`${CAT_MAP[state.formCategory].label} ${formatRM(amount)} သိမ်းပြီးပါပြီ`);
-          }
+          showToast(state.formCategory === 'food' && y && m ? `ဈေးဝယ် ${getMonthGroceryTrips(y, m - 1).length} ခေါက်မြောက် • ${formatRM(amount)}` : `${CAT_MAP[state.formCategory].label} ${formatRM(amount)} သိမ်းပြီး`);
         }
         saveExpenses(state.expenses);
         closeModal('expense-modal');
@@ -2413,80 +2300,52 @@
         saveSettings(state.settings);
         closeModal('budget-modal');
         renderAll();
-        showToast(`ဝင်ငွေ ${formatRM(income)} • Budget ${formatRM(budget)} သိမ်းပြီးပါပြီ`);
+        showToast(`ဝင်ငွေ ${formatRM(income)} • Budget ${formatRM(budget)}`);
       });
 
       document.getElementById('confirm-ok-btn').addEventListener('click', () => {
-        const fn = state.confirmAction; state.confirmAction = null;
-        closeModal('confirm-modal');
-        if (fn) fn();
+        const fn = state.confirmAction; state.confirmAction = null; closeModal('confirm-modal'); if (fn) fn();
       });
-
       document.getElementById('btn-reset-demo').addEventListener('click', () => {
         openConfirmModal('နမူနာဒေတာ ပြန်ထည့်မလား?', 'လက်ရှိမှတ်တမ်းများနေရာတွင် ဈေးဝယ် ၅ ခေါက် နမူနာဒေတာဖြင့် အစားထိုးပါမည်။', () => {
-          state.expenses = createSampleExpenses();
-          state.settings = defaultSettings();
-          saveExpenses(state.expenses);
-          saveSettings(state.settings);
+          state.expenses = createSampleExpenses(); state.settings = defaultSettings();
+          saveExpenses(state.expenses); saveSettings(state.settings);
           state.viewYear = today.getFullYear(); state.viewMonth = today.getMonth();
-          renderAll();
-          showToast('နမူနာဒေတာ ပြန်ထည့်ပြီးပါပြီ');
+          renderAll(); showToast('နမူနာဒေတာ ပြန်ထည့်ပြီးပါပြီ');
         });
       });
-
       document.getElementById('btn-clear-all').addEventListener('click', () => {
-        openConfirmModal('မှတ်တမ်းအားလုံး ဖျက်မလား?', 'သိမ်းဆည်းထားသော မှတ်တမ်းအားလုံးကို ဖျက်ပြီး RM 0.00 ကနေ အသစ်စမည်ဖြစ်ပါသည်။', () => {
-          state.expenses = [];
-          saveExpenses(state.expenses);
-          renderAll();
-          showToast('မှတ်တမ်းအားလုံး ဖျက်ပြီးပါပြီ');
+        openConfirmModal('မှတ်တမ်းအားလုံး ဖျက်မလား?', 'သိမ်းဆည်းထားသော မှတ်တမ်းအားလုံးကို ဖျက်ပြီး RM 0.00 ကနေ စမည်ဖြစ်ပါသည်။', () => {
+          state.expenses = []; saveExpenses(state.expenses); renderAll(); showToast('မှတ်တမ်းအားလုံး ဖျက်ပြီးပါပြီ');
         });
       });
-
       document.getElementById('btn-copy-csv').addEventListener('click', async () => {
         const ta = document.getElementById('csv-textarea');
-        try {
-          await navigator.clipboard.writeText(ta.value);
-          showToast('CSV စာသားကို Copy ကူးပြီးပါပြီ');
-        } catch (e) {
-          ta.select();
-          try { document.execCommand('copy'); showToast('CSV စာသားကို Copy ကူးပြီးပါပြီ'); } catch (e2) {}
-        }
+        try { await navigator.clipboard.writeText(ta.value); showToast('Copy ကူးပြီးပါပြီ'); }
+        catch (e) { ta.select(); try { document.execCommand('copy'); showToast('Copy ကူးပြီးပါပြီ'); } catch (e2) {} }
       });
 
-      ['expense-modal', 'budget-modal', 'confirm-modal', 'csv-modal'].forEach(id => {
+      ['expense-modal', 'budget-modal', 'fx-modal', 'confirm-modal', 'csv-modal'].forEach(id => {
         document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeModal(id); });
       });
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') ['expense-modal', 'budget-modal', 'confirm-modal', 'csv-modal'].forEach(closeModal);
+        if (e.key === 'Escape') ['expense-modal', 'budget-modal', 'fx-modal', 'confirm-modal', 'csv-modal'].forEach(closeModal);
       });
 
-      // PWA Install Prompt
       let deferredPrompt = null;
       const installBtn = document.getElementById('btn-install-pwa');
-      window.addEventListener('beforeinstallprompt', e => {
-        e.preventDefault();
-        deferredPrompt = e;
-        installBtn.classList.remove('hidden');
-      });
+      window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; installBtn.classList.remove('hidden'); });
       installBtn.addEventListener('click', async () => {
         if (!deferredPrompt) return;
         deferredPrompt.prompt();
-        const choice = await deferredPrompt.userChoice;
-        if (choice && choice.outcome === 'accepted') showToast('App သွင်းပြီးပါပြီ!');
-        deferredPrompt = null;
-        installBtn.classList.add('hidden');
+        const ch = await deferredPrompt.userChoice;
+        if (ch?.outcome === 'accepted') showToast('App သွင်းပြီးပါပြီ!');
+        deferredPrompt = null; installBtn.classList.add('hidden');
       });
-      window.addEventListener('appinstalled', () => {
-        installBtn.classList.add('hidden');
-        showToast('ဖုန်း Home Screen ပေါ် တင်ပြီးပါပြီ!');
-      });
+      window.addEventListener('appinstalled', () => { installBtn.classList.add('hidden'); showToast('Home Screen ပေါ် တင်ပြီးပါပြီ!'); });
 
-      // Register Service Worker for offline usage (only on http/https)
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
-        });
+        window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
       }
 
       initTheme();
